@@ -15,6 +15,10 @@ Practice site for the Iraqi national exams: Arabic, English and computer skills.
 
 Plain HTML, CSS and JavaScript with no build step. `node tools/check.mjs` rejects any question that has no source or no translation.
 
+## Designer
+
+Designed and built by **Warith Al-Awadi**, university lecturer and software developer, Engineering Technical College, Najaf. [Website](https://warithh.github.io/lof9x/) · [GitHub](https://github.com/Warithh)
+
 ## بالعربية
 
 تدريب على الامتحان الوطني العراقي في العربية والإنكليزية وكفاءة الحاسوب. لكل سؤال شرح ومصدر، وما يخطئ فيه الطالب يُحفظ على جهازه حتى يتقنه. يعمل دون إنترنت بعد أول زيارة، وبلا حساب.
