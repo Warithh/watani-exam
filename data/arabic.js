@@ -3,7 +3,8 @@
 window.BANK = window.BANK || [];
 BANK.push({
   id: "ar", name: "اللغة العربية", dir: "rtl",
-  exam: { count: 60, minutes: 60, pass: 50 },
+  exam: { count: 60, minutes: 60, pass: 50,
+    levels: [["all", "كل الاختصاصات", 50], ["ma", "ماجستير اللغة العربية", 60], ["phd", "دكتوراه اللغة العربية", 70]] },
   areas: { nahw: "النحو والصرف", imla: "الإملاء والأخطاء الشائعة", thaqafa: "الثقافة اللغوية" },
   topics: [
     { id: "nawasikh", area: "nahw", title: "كان وإنّ وأخواتهما",

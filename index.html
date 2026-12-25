@@ -3,25 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>تدريب الوطني: العربية والإنكليزية</title>
-<meta name="description" content="تدريب مجاني على الامتحان الوطني في العربية والإنكليزية، مع شرح لكل جواب ومراجعة لأخطائك، ويعمل دون إنترنت.">
-<meta name="theme-color" content="#1b3a8c">
+<title>تدريب الوطني: العربية والإنكليزية والحاسوب</title>
+<meta name="description" content="تدريب مجاني على الامتحان الوطني في العربية والإنكليزية وكفاءة الحاسوب. لكل جواب شرح ومصدر، والحاسوب بالعربية أو الإنكليزية، ويعمل دون إنترنت.">
+<meta name="theme-color" content="#ffc933">
+<meta property="og:title" content="تدريب الوطني">
+<meta property="og:description" content="تدريب مجاني على الامتحان الوطني: العربية والإنكليزية والحاسوب، مع شرح ومصدر لكل جواب.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://warithh.github.io/watani-exam/">
+<meta property="og:image" content="https://warithh.github.io/watani-exam/docs/screenshot.png">
+<link rel="canonical" href="https://warithh.github.io/watani-exam/">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="stylesheet" href="css/app.css">
+<script>try{var t=localStorage.getItem("watani.theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")</script>
 </head>
 <body>
 <a class="skip" href="#main">إلى المحتوى</a>
-<header class="top">
-  <a class="brand" href="#/"><span class="mark" aria-hidden="true"></span>تدريب الوطني</a>
-  <nav aria-label="الصفحات"><a href="#/rules">القواعد</a><a href="#/mistakes">أخطائي <b id="mcount"></b></a></nav>
-</header>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="5" fill="currentColor"/></svg>تدريب الوطني</a>
+  <nav class="nav" aria-label="الصفحات"><a href="#/" data-nav="" data-icon="home">الامتحانات</a><a href="#/rules" data-nav="rules" data-icon="book">القواعد</a><a href="#/mistakes" data-nav="mistakes" data-icon="redo">أخطائي <b data-count></b></a><a href="#/progress" data-nav="progress" data-icon="chart">تقدّمي</a><a href="#/guide" data-nav="guide" data-icon="info">الدليل</a></nav>
+  <button id="theme" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/></svg></button>
+</div></header>
 <main id="main" tabindex="-1"></main>
+<footer class="foot"><div class="wrap"><p>موقع تدريب مستقل، غير تابع لوزارة التعليم العالي.</p><p><a href="https://inpt.rdd.edu.iq" target="_blank" rel="noopener">بوابة الحجز الرسمية</a></p></div></footer>
+<dialog id="ask"></dialog>
+<div id="toast" role="status" hidden></div>
 <noscript>يحتاج الموقع إلى تفعيل JavaScript في المتصفح.</noscript>
 <script src="data/refs.js"></script>
 <script src="data/arabic.js"></script>
 <script src="data/english.js"></script>
+<script src="data/computer.js"></script>
 <script src="js/store.js"></script>
 <script src="js/app.js"></script>
 </body>

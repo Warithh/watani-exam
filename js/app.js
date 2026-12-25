@@ -3,7 +3,38 @@
   const $ = (s, r) => (r || document).querySelector(s);
   const main = $("#main");
   const LETTERS = { rtl: ["أ", "ب", "ج", "د"], ltr: ["A", "B", "C", "D"] };
-  const nf = new Intl.NumberFormat("en");
+  const REPO = "https://github.com/Warithh/watani-exam";
+  const PORTAL = "https://inpt.rdd.edu.iq";
+
+  /* نصوص صفحات الحل بلغتين، لأن امتحان الحاسوب يُحل بالعربية أو بالإنكليزية. */
+  const WORDS = {
+    ar: {
+      of: "من", end: "إنهاء", submit: "تسليم", sheet: "ورقة الإجابة", right: "الصحيح", yours: "جوابك", prev: "السابق", next: "التالي", later: "أجّله", isLater: "مؤجّل", result: "عرض النتيجة",
+      star: "احفظ السؤال", starred: "محفوظ", done: (a, b) => `أجبت عن ${a} من ${b}`, good: "جوابك صحيح", bad: "الجواب: ", src: "المصدر", report: "أبلغ عن خطأ", q: "السؤال", answered: "أُجيب",
+      keys: "من لوحة المفاتيح: 1 إلى 4 للاختيار، والسهمان للتنقل، وF للتأجيل.", blank: "لم تُجب", timeUp: "انتهى الوقت.", score: (a, b) => `${a} صحيحة من ${b}`,
+      pass: p => `تجاوزت حد النجاح الذي اخترته، وهو ${p}%.`, fail: p => `لم تبلغ حد النجاح الذي اخترته، وهو ${p}%.`, took: t => `استغرقت ${t}.`,
+      redo: n => `أعد حل ما أخطأت فيه (${n})`, home: "الرئيسية", again: "امتحان جديد", share: "شارك النتيجة", by: "نتيجتك حسب الموضوع", mistakes: "أخطاؤك مع الشرح", none: "لا أخطاء. جرّب موضوعاً لم تتدرب عليه بعد.",
+      zero: "لم تُجب عن أي سؤال", time: "الوقت الباقي", other: "English", review: "مراجعة"
+    },
+    en: {
+      of: "of", end: "Finish", submit: "Submit", sheet: "Answer sheet", right: "Correct", yours: "Your answer", prev: "Back", next: "Next", later: "Flag", isLater: "Flagged", result: "See result",
+      star: "Save question", starred: "Saved", done: (a, b) => `${a} of ${b} answered`, good: "Correct", bad: "Answer: ", src: "Source", report: "Report a mistake", q: "Question", answered: "answered",
+      keys: "Keyboard: 1 to 4 to choose, arrows to move, F to flag.", blank: "Not answered", timeUp: "Time is up.", score: (a, b) => `${a} correct out of ${b}`,
+      pass: p => `You reached the pass mark you chose, ${p}%.`, fail: p => `You did not reach the pass mark you chose, ${p}%.`, took: t => `Time taken: ${t}.`,
+      redo: n => `Retry your mistakes (${n})`, home: "Home", again: "New exam", share: "Share result", by: "Your result by topic", mistakes: "Your mistakes, explained", none: "No mistakes. Try a topic you have not practised yet.",
+      zero: "You did not answer any question", time: "Time left", other: "العربية", review: "Review"
+    }
+  };
+
+  const icon = {
+    home: '<path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1z"/>',
+    book: '<path d="M12 6.5C10 5 7.5 4.5 4 4.5v13.5c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2V4.5c-3.5 0-6 .5-8 2zm0 0V20"/>',
+    redo: '<path d="M5 12a7 7 0 1 1 2.200 5.100M5 12V7m0 5h5"/>',
+    chart: '<path d="M5 20v-7m7 7V5m7 15v-10"/>',
+    info: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5m0-8.5v.1"/>',
+    star: '<path d="m12 4.5 2.300 4.800 5.200.7-3.800 3.600.9 5.200-4.600-2.5-4.600 2.5.9-5.200L4.5 10l5.200-.7z"/>'
+  };
+  const svg = n => `<svg viewBox="0 0 24 24" aria-hidden="true">${icon[n]}</svg>`;
 
   /* ---------- البنك ---------- */
   const Q = new Map();
@@ -15,35 +46,88 @@
     return h.toString(36);
   }
   BANK.forEach(sub => sub.topics.forEach(t => {
-    t.sub = sub; T.set(sub.id + "/" + t.id, t);
-    t.list = t.q.map(row => {
-      const [text, options, why, ref] = row;
+    t.sub = sub; t.key = sub.id + "/" + t.id; T.set(t.key, t);
+    t.list = t.q.map(([text, options, why, ref]) => {
       const src = ref ? REFS[ref] : t.src;
-      const q = { id: sub.id + "-" + t.id + "-" + hash(text), text, options, why, src: src || null, topic: t, sub };
-      Q.set(q.id, q);
+      const id = sub.id + "-" + t.id + "-" + hash(Array.isArray(text) ? text[1] : text);
+      const q = { id, text, options, why, src: src || null, topic: t, sub };
+      Q.set(id, q);
       return q;
     });
   }));
   const subject = id => BANK.find(s => s.id === id);
   const all = sub => sub.topics.flatMap(t => t.list);
 
+  /* ---------- اللغة ---------- */
+  const lang = sub => sub.langs ? Store.data.set.lang : "ar";
+  const tx = (v, l) => Array.isArray(v) ? v[l === "en" ? 1 : 0] : v;
+  const qdir = sub => sub.langs ? (lang(sub) === "en" ? "ltr" : "rtl") : sub.dir;
+  const qlang = sub => sub.langs ? lang(sub) : sub.id;
+  const option = (q, k) => Array.isArray(q.options[0]) ? tx(q.options, lang(q.sub))[k] : q.options[k];
+
   /* ---------- أدوات ---------- */
   const esc = v => String(v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  /* الشرح عربي وفيه كلمات إنكليزية: نعزلها حتى لا يختلط ترتيب السطر. */
-  const mixed = v => esc(v).replace(/[A-Za-z][A-Za-z0-9 ,.'’…:\/+()-]*[A-Za-z0-9…]|[A-Za-z]/g, m => `<bdi lang="en">${m}</bdi>`);
+  /* نعزل الكلمات الإنكليزية والصيغ داخل السطر العربي حتى لا يختلط ترتيبه. */
+  const mixed = v => {
+    let out = "", last = 0;
+    for (const m of v.matchAll(/[A-Za-z][A-Za-z0-9 ,.'’…:\/+()-]*[A-Za-z0-9…]|[A-Za-z]/g)) { out += esc(v.slice(last, m.index)) + `<bdi lang="en">${esc(m[0])}</bdi>`; last = m.index + m[0].length; }
+    return out + esc(v.slice(last));
+  };
+  function runs(v) {
+    let out = "", last = 0;
+    for (const m of v.matchAll(/[=#$@^*&%<A-Za-z0-9\u200e."][\x20-\x7e×\u200e]*/g)) {
+      let s = m[0].replace(/[\s,;:]+$/, "").replace(/([^.])\.$/, "$1");
+      let open = 0, cut = -1;
+      for (let i = 0; i < s.length; i++) { if (s[i] === "(") open++; else if (s[i] === ")" && --open < 0) { cut = i; break; } }
+      if (cut >= 0) s = s.slice(0, cut);
+      else if (open > 0) s = s.slice(0, s.lastIndexOf("("));
+      s = s.trimEnd();
+      if (!s) continue;
+      out += esc(v.slice(last, m.index)) + `<bdi dir="ltr" lang="en">${esc(s)}</bdi>`;
+      last = m.index + s.length;
+    }
+    return out + esc(v.slice(last));
+  }
   const blanks = v => v.replace(/_{3,}/g, '<span class="gap"><span class="sr">فراغ</span></span>');
+  const stem = q => { const l = lang(q.sub), v = tx(q.text, l); return blanks(q.sub.langs && l === "ar" ? runs(v) : esc(v)); };
+  const optHtml = (q, k) => { const v = option(q, k); return q.sub.langs ? (/[\u0600-\u06ff]/.test(v) ? runs(v) : `<bdi dir="ltr" lang="en">${esc(v)}</bdi>`) : esc(v); };
+  const prose = (sub, v) => { const l = lang(sub), t = tx(v, l); return sub.langs ? (l === "ar" ? runs(t) : esc(t)) : mixed(t); };
+  const title = t => { const l = lang(t.sub), v = tx(t.title, l); return `<bdi>${t.sub.langs && l === "ar" ? runs(v) : esc(v)}</bdi>`; };
   const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const count = (n, one, two, few, many) => n === 1 ? one : n === 2 ? two : (n % 100 >= 3 && n % 100 <= 10) ? n + " " + few : n + " " + many;
   const questions = n => count(n, "سؤال واحد", "سؤالان", "أسئلة", "سؤالاً");
   const clock = s => String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
-  const wrongIds = subId => Object.keys(Store.data.wrong).filter(id => Q.has(id) && (!subId || Q.get(id).sub.id === subId));
+  const date = at => new Date(at).toLocaleDateString("ar-IQ-u-nu-latn", { day: "numeric", month: "long" });
+  const link = u => esc(encodeURI(decodeURI(u)));
+  const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
+  const ids = (box, subId) => Object.keys(Store.data[box]).filter(id => Q.has(id) && (!subId || Q.get(id).sub.id === subId));
+  const mastered = q => (Store.data.stats[q.id] || {}).ok && !Store.data.wrong[q.id];
+  const level = sub => { const l = sub.exam.levels; return l ? l.find(x => x[0] === Store.data.set.level[sub.id]) || l[0] : null; };
+  const passMark = sub => { const l = level(sub); return l ? l[2] : sub.exam.pass; };
+  const meter = (a, b) => `<span class="meter" aria-hidden="true"><span style="width:${b ? (a / b * 100).toFixed(1) : 0}%"></span></span>`;
 
-  function show(html) {
+  function show(html, name) {
     main.innerHTML = html;
-    const n = wrongIds().length;
-    $("#mcount").textContent = n ? nf.format(n) : "";
+    const n = ids("wrong").length;
+    document.querySelectorAll("[data-count]").forEach(e => { e.textContent = n || ""; });
+    document.title = name ? name + " | تدريب الوطني" : "تدريب الوطني: العربية والإنكليزية والحاسوب";
   }
-  function top() { window.scrollTo(0, 0); }
+  const top = () => window.scrollTo(0, 0);
+
+  /* نافذة تأكيد بدل نافذة المتصفح. */
+  function ask(text, yes, no) {
+    const d = $("#ask");
+    d.dir = /[\u0600-\u06ff]/.test(text) ? "rtl" : "ltr";
+    d.innerHTML = `<form method="dialog"><p>${esc(text)}</p><div class="acts"><button class="btn" value="yes">${esc(yes)}</button><button class="btn alt" value="no">${esc(no || "رجوع")}</button></div></form>`;
+    d.returnValue = "";
+    d.showModal();
+    return new Promise(ok => d.addEventListener("close", () => ok(d.returnValue === "yes"), { once: true }));
+  }
+  let toastTimer;
+  function toast(text) {
+    const t = $("#toast"); t.textContent = text; t.hidden = false;
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, 2600);
+  }
 
   /* ---------- اختيار الأسئلة ---------- */
   /* أسئلة القطعة الواحدة تبقى متجاورة وبترتيبها. */
@@ -56,117 +140,160 @@
     reading.forEach(t => { if (out.length + t.list.length <= quota) out.push(...t.list); });
     return plain.slice(0, n - out.length).concat(out);
   }
+  /* الحاسوب: حصص متساوية من محاور المنهج الخمسة، ثم خلط. */
+  function choosePaper(sub, n) {
+    if (!sub.exam.even) return pick(sub.topics, n);
+    const areas = shuffle(Object.keys(sub.areas)), out = [];
+    areas.forEach((a, i) => {
+      const share = Math.floor(n / areas.length) + (i < n % areas.length ? 1 : 0);
+      out.push(...pick(sub.topics.filter(t => t.area === a), share));
+    });
+    return shuffle(out);
+  }
+  const fresh = sub => shuffle(all(sub).filter(q => !q.topic.passage && !Store.data.stats[q.id])).slice(0, 20);
 
-  function start(sub, qs, mode, minutes, title) {
+  function start(sub, qs, mode, minutes, name) {
+    if (!qs.length) return;
     Store.data.session = {
-      sub: sub.id, mode, title, i: 0,
-      items: qs.map(q => ({ id: q.id, order: shuffle(q.options.map((_, k) => k)), pick: null, flag: false })),
+      sub: sub.id, mode, title: name, i: 0, pass: passMark(sub),
+      items: qs.map(q => ({ id: q.id, order: shuffle([0, 1, 2, 3]), pick: null, flag: false })),
       ends: minutes ? Date.now() + minutes * 60000 : null, minutes: minutes || null, started: Date.now()
     };
     Store.save();
     location.hash = "#/run";
-    if (route() === "run") render();
+    if (route()[0] === "run") { render(); top(); }
   }
 
   /* ---------- الرئيسية ---------- */
   function home() {
-    const s = Store.data.session;
-    const live = s && !s.done;
+    const s = Store.data.session, live = s && !s.done && subject(s.sub);
+    const total = Q.size;
     show(`
-      <section class="intro">
-        <h1>تدرّب على الامتحان الوطني، وافهم كل جواب</h1>
-        <p>أسئلة في العربية والإنكليزية مع شرح لكل جواب. ما تخطئ فيه يُحفظ لك لتعود إليه. بلا حساب، ويعمل دون إنترنت بعد أول زيارة.</p>
-      </section>
-      ${live ? `<section class="resume"><p>لديك ${s.mode === "exam" ? "امتحان" : "تدريب"} لم يكتمل: <strong>${esc(s.title)}</strong>، أجبت عن ${s.items.filter(x => x.pick !== null).length} من ${s.items.length}.</p><a class="btn" href="#/run">أكمل</a></section>` : ""}
-      <div class="papers">${BANK.map(paper).join("")}</div>
-      ${history()}
-      <footer class="foot"><p>موقع تدريب مستقل، غير تابع لوزارة التعليم العالي. الحجز والمواعيد في <a href="https://inpt.rdd.edu.iq">بوابة الاختبارات الوطنية</a>.</p></footer>`);
+      <section class="hero"><div class="wrap">
+        <div class="pitch">
+          <h1>استعد للامتحان الوطني، وافهم كل جواب</h1>
+          <p>${total} سؤالاً في العربية والإنكليزية والحاسوب. لكل جواب شرح ومصدر، وما تخطئ فيه يعود إليك حتى تتقنه.</p>
+          ${live ? `<a class="btn" href="#/run">أكمل ${s.mode === "exam" ? "امتحانك" : "تدريبك"}: ${tx(live.name, "ar")}، السؤال ${s.i + 1} من ${s.items.length}</a>` : `<a class="btn" href="#/s/pc">ابدأ بالحاسوب</a>`}
+          <p class="fine">مجاني، بلا حساب، ويعمل دون إنترنت بعد أول زيارة.</p>
+        </div>
+        ${daily()}
+      </div></section>
+      <div class="wrap">
+        <section class="subs"><h2>اختر الامتحان</h2>${BANK.slice().sort((a, b) => (b.id === "pc") - (a.id === "pc")).map(subRow).join("")}</section>
+        <section class="two">
+          <div><h2>كم درجة تحتاج؟</h2><p>حد النجاح يختلف بحسب الدراسة والاختصاص. اختر حالتك في صفحة الامتحان، فتُحسب نتيجتك عليها.</p><a href="#/guide">حدود النجاح ومفردات المنهج</a></div>
+          <div><h2>نسيت قاعدة؟</h2><form class="find" data-find><label class="sr" for="hq">ابحث في القواعد والأسئلة</label><input id="hq" type="search" placeholder="مثل: المنادى، COUNTIF، wish" autocomplete="off"><button class="btn">ابحث</button></form></div>
+        </section>
+      </div>`);
   }
-  function paper(sub) {
-    const list = all(sub);
-    const seen = list.filter(q => Store.data.stats[q.id]).length;
-    const w = wrongIds(sub.id).length;
-    return `<section class="paper" aria-labelledby="h-${sub.id}">
-      <h2 id="h-${sub.id}">${sub.name}</h2>
-      <p class="spec">${questions(sub.exam.count)} في ${sub.exam.minutes} دقيقة${sub.exam.note ? `. <span class="small">${sub.exam.note}</span>` : ""}</p>
-      <div class="meter" role="img" aria-label="تدربت على ${seen} من ${list.length}"><span style="width:${(seen / list.length * 100).toFixed(1)}%"></span></div>
-      <p class="small">تدربت على ${seen} من ${list.length}</p>
-      <div class="acts">
-        <button class="btn" data-exam="${sub.id}">ابدأ امتحاناً كاملاً</button>
-        <a class="btn alt" href="#/practice/${sub.id}">تدرّب على موضوع</a>
-        ${w ? `<button class="btn red" data-fix="${sub.id}">راجع أخطاءك (${w})</button>` : ""}
-      </div></section>`;
-  }
-  function history() {
-    const ex = Store.data.exams;
-    if (!ex.length) return "";
-    return `<section class="hist"><h2>امتحاناتك السابقة</h2><ul>${ex.slice(0, 5).map(e =>
-      `<li><span>${esc(subject(e.sub).name)}</span><span>${new Date(e.at).toLocaleDateString("ar-IQ-u-nu-latn", { day: "numeric", month: "long" })}</span><strong class="${e.pct >= 50 ? "ok" : "no"}">${e.pct}%</strong></li>`).join("")}</ul></section>`;
+  function subRow(sub) {
+    const list = all(sub), seen = list.filter(q => Store.data.stats[q.id]).length, w = ids("wrong", sub.id).length;
+    return `<article class="sub">
+      <div><h3><a href="#/s/${sub.id}">${tx(sub.name, "ar")}</a></h3><p>${questions(sub.exam.count)} في ${sub.exam.minutes} دقيقة${sub.langs ? "، بالعربية أو الإنكليزية" : ""}</p></div>
+      <div class="prog">${meter(seen, list.length)}<p>${seen ? `تدربت على ${seen} من ${list.length}` : `${questions(list.length)} في البنك`}${w ? `، و<a href="#/mistakes">${count(w, "خطأ واحد", "خطآن", "أخطاء", "خطأً")} للمراجعة</a>` : ""}</p></div>
+      <a class="btn alt" href="#/s/${sub.id}" aria-label="افتح ${tx(sub.name, "ar")}">افتح</a>
+    </article>`;
   }
 
-  /* ---------- التدريب ---------- */
-  function practice(subId) {
-    const sub = subject(subId);
+  /* سؤال اليوم: ورقة إجابة صغيرة تُحل من الصفحة الأولى. */
+  let dailyPick = null;
+  function dailyQ() {
+    const list = [...Q.values()].filter(q => !q.topic.passage);
+    const d = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 864e5);
+    return list[(d * 97) % list.length];
+  }
+  function daily() {
+    const q = dailyQ(), dir = qdir(q.sub), order = [2, 0, 3, 1], open = dailyPick !== null;
+    return `<div class="paper" id="daily">
+      <div class="ticks" aria-hidden="true">${"<i></i>".repeat(9)}</div>
+      <p class="ptitle">سؤال اليوم <span>${tx(q.sub.name, "ar")}</span></p>
+      <div dir="${dir}" lang="${qlang(q.sub)}"><p class="stem" id="dq">${stem(q)}</p>
+      <div class="opts" role="group" aria-labelledby="dq">${order.map((k, i) => `<button class="opt ${open ? (k === 0 ? "right" : k === dailyPick ? "wrong" : "") : ""}" data-daily="${k}" ${open ? "disabled" : ""}><span class="bub">${LETTERS[dir][i]}</span><span class="ot">${optHtml(q, k)}</span></button>`).join("")}</div></div>
+      <div aria-live="polite">${open ? `<div class="after"><p dir="${q.sub.langs && lang(q.sub) === "en" ? "ltr" : "rtl"}"><strong>${dailyPick === 0 ? "صحيح." : "ليس هذا."}</strong> ${prose(q.sub, q.why)}</p><button class="link" data-topic="${q.topic.key}">تدرّب على هذا الموضوع</button></div>` : ""}</div>
+    </div>`;
+  }
+
+  /* ---------- صفحة المادة ---------- */
+  function subjectPage(id) {
+    const sub = subject(id);
     if (!sub) return home();
-    show(`<a class="back" href="#/">الرئيسية</a><h1>تدريب ${sub.name}</h1>
-      <p class="lead">يظهر الجواب وشرحه بعد كل سؤال، ولا يوجد مؤقت.</p>
-      <button class="btn" data-mix="${sub.id}">20 سؤالاً من كل المواضيع</button>
-      ${Object.entries(sub.areas).map(([k, name]) => `<h2>${name}</h2><ul class="topics">${sub.topics.filter(t => t.area === k).map(t => {
-        const n = t.list.length, ok = t.list.filter(q => (Store.data.stats[q.id] || {}).ok && !Store.data.wrong[q.id]).length;
-        return `<li><button data-topic="${sub.id}/${t.id}"><span class="tt" ${t.passage ? 'dir="ltr" lang="en"' : ""}>${esc(t.title)}</span><span class="small">${ok ? `أتقنت ${ok} من ${n}` : questions(n)}</span></button></li>`;
-      }).join("")}</ul>`).join("")}`);
+    const l = lang(sub), lv = level(sub), half = Math.round(sub.exam.count / 2), w = ids("wrong", id).length, left = fresh(sub).length;
+    const list = all(sub), ok = list.filter(mastered).length;
+    show(`<section class="band"><div class="wrap">
+        <h1>${tx(sub.name, "ar")}</h1>
+        <p>${questions(sub.exam.count)} في ${sub.exam.minutes} دقيقة. أتقنت ${ok} من ${list.length} في البنك.</p>
+        <div class="setup">
+          ${sub.langs ? `<fieldset class="seg"><legend>لغة الامتحان</legend>${[["ar", "العربية"], ["en", "English"]].map(([k, n]) => `<label><input type="radio" name="lang" value="${k}" ${l === k ? "checked" : ""}><span lang="${k}">${n}</span></label>`).join("")}</fieldset>` : ""}
+          ${lv ? `<label class="pick"><span>دراستك واختصاصك</span><select name="level" data-sub="${id}">${sub.exam.levels.map(x => `<option value="${x[0]}" ${x === lv ? "selected" : ""}>${x[1]}: ${x[2]}%</option>`).join("")}</select></label>` : ""}
+        </div>
+        ${sub.exam.note ? `<p class="fine">${sub.exam.note}</p>` : ""}
+        <div class="acts"><button class="btn" data-exam="${id}">ابدأ الامتحان الكامل</button><button class="btn alt" data-half="${id}">نصف امتحان: ${half} سؤالاً في ${sub.exam.minutes / 2} دقيقة</button></div>
+      </div></section>
+      <div class="wrap">
+        <h2>تدرّب بلا مؤقت</h2><p class="lead">يظهر الجواب وشرحه بعد كل سؤال.</p>
+        <div class="acts"><button class="btn alt" data-mix="${id}">20 سؤالاً متنوعاً</button>${left ? `<button class="btn alt" data-fresh="${id}">${left === 20 ? "20 سؤالاً" : questions(left)} لم ترها من قبل</button>` : ""}${w ? `<button class="btn red" data-fix="${id}">راجع أخطاءك (${w})</button>` : ""}</div>
+        <div class="areas">${Object.entries(sub.areas).map(([k, name]) => `<section><h3><bdi>${esc(tx(name, l))}</bdi></h3><ul class="topics">${sub.topics.filter(t => t.area === k).map(t => {
+          const n = t.list.length, m = t.list.filter(mastered).length;
+          return `<li><button data-topic="${t.key}"><span class="tt">${title(t)}</span>${meter(m, n)}<span class="num">${m}/${n}</span></button></li>`;
+        }).join("")}</ul></section>`).join("")}</div>
+      </div>`, tx(sub.name, "ar"));
   }
 
   /* ---------- الحل ---------- */
   let ticker = null;
   function run() {
     const s = Store.data.session;
-    if (!s || !s.items.every(x => Q.has(x.id))) { Store.data.session = null; Store.save(); location.replace("#/"); return; }
+    if (!s || !subject(s.sub) || !s.items.every(x => Q.has(x.id))) { Store.data.session = null; Store.save(); location.replace("#/"); return; }
     if (s.done) return result();
-    const it = s.items[s.i], q = Q.get(it.id), t = q.topic, dir = q.sub.dir;
+    const it = s.items[s.i], q = Q.get(it.id), t = q.topic, dir = qdir(q.sub), l = lang(q.sub), W = WORDS[l], ui = l === "en" ? "ltr" : "rtl";
     const study = s.mode === "study", open = study && it.pick !== null;
-    const done = s.items.filter(x => x.pick !== null).length;
-    show(`<div class="run">
+    show(`<div class="run wrap" dir="${ui}" lang="${l}">
       <div class="bar">
-        <span class="pos">${s.i + 1} <span>من ${s.items.length}</span></span>
-        ${s.ends ? `<span class="time" id="time" role="timer">--:--</span>` : `<span class="small">${esc(s.title)}</span>`}
-        <button class="link" data-finish>${study ? "إنهاء" : "تسليم"}</button>
+        <button class="btn alt small" data-finish>${study ? W.end : W.submit}</button>
+        <span class="pos"><b>${s.i + 1}</b> ${W.of} ${s.items.length}</span>
+        ${s.ends ? `<span class="time" id="time" role="timer" aria-label="${W.time}">--:--</span>` : ""}
+        ${q.sub.langs ? `<button class="link" data-lang="${l === "en" ? "ar" : "en"}" lang="${l === "en" ? "ar" : "en"}">${W.other}</button>` : ""}
       </div>
-      ${sheet(s)}
-      <article class="q" dir="${dir}" lang="${q.sub.id}">
-        ${t.passage ? `<details class="passage" open><summary>${esc(t.title)}</summary><div>${t.passage.split("\n\n").map(p => `<p>${esc(p)}</p>`).join("")}</div></details>` : ""}
-        <h1 class="stem" id="stem" tabindex="-1">${blanks(esc(q.text))}</h1>
-        <div class="opts" role="radiogroup" aria-labelledby="stem">${it.order.map((k, pos) => {
-          const cls = open ? (k === 0 ? "right" : k === it.pick ? "wrong" : "") : "";
-          return `<label class="opt ${cls}"><input type="radio" name="o" value="${k}" ${it.pick === k ? "checked" : ""} ${open ? "disabled" : ""}><span class="bub">${LETTERS[dir][pos]}</span><span class="ot">${esc(q.options[k])}</span>${open && k === 0 ? '<span class="tag">الصحيح</span>' : open && k === it.pick ? '<span class="tag">جوابك</span>' : ""}</label>`;
-        }).join("")}</div>
-      </article>
-      <div id="why" aria-live="polite">${open ? why(q, it.pick === 0) : ""}</div>
-      <div class="step">
-        <button class="btn alt" data-go="-1" ${s.i ? "" : "disabled"}>السابق</button>
-        ${study ? "" : `<button class="btn alt flag" data-flag aria-pressed="${it.flag}">${it.flag ? "أُجّل" : "أجّله"}</button>`}
-        ${s.i < s.items.length - 1 ? `<button class="btn" data-go="1">التالي</button>` : `<button class="btn" data-finish>${study ? "عرض النتيجة" : "تسليم"}</button>`}
+      <aside class="side"><h2>${W.sheet}</h2>${sheet(s, W)}<p class="fine" id="done">${doneText(s, W)}</p><p class="fine keys">${W.keys}</p></aside>
+      <div class="work">
+        <article class="q" dir="${dir}" lang="${qlang(q.sub)}">
+          ${t.passage ? `<details class="passage" open><summary>${esc(t.title)}</summary><div>${t.passage.split("\n\n").map(p => `<p>${esc(p)}</p>`).join("")}</div></details>` : ""}
+          <h1 class="stem" id="stem" tabindex="-1">${stem(q)}</h1>
+          <div class="opts" role="radiogroup" aria-labelledby="stem">${it.order.map((k, pos) => {
+            const cls = open ? (k === 0 ? "right" : k === it.pick ? "wrong" : "") : "";
+            return `<label class="opt ${cls}"><input type="radio" name="o" value="${k}" ${it.pick === k ? "checked" : ""} ${open ? "disabled" : ""}><span class="bub">${LETTERS[dir][pos]}</span><span class="ot">${optHtml(q, k)}</span>${open && k === 0 ? `<span class="tag">${W.right}</span>` : open && k === it.pick ? `<span class="tag">${W.yours}</span>` : ""}</label>`;
+          }).join("")}</div>
+        </article>
+        <div id="why" aria-live="polite">${open ? why(q, it.pick === 0) : ""}</div>
+        <div class="tools">${study ? "" : `<button class="link" data-flag aria-pressed="${it.flag}">${it.flag ? W.isLater : W.later}</button>`}${starBtn(q)}</div>
+        <div class="step">
+          <button class="btn alt" data-go="-1" ${s.i ? "" : "disabled"}>${W.prev}</button>
+          ${s.i < s.items.length - 1 ? `<button class="btn" data-go="1">${W.next}</button>` : `<button class="btn" data-finish>${study ? W.result : W.submit}</button>`}
+        </div>
       </div>
-      <p class="small center">أجبت عن ${done} من ${s.items.length}</p>
-    </div>`);
+    </div>`, tx(q.sub.name, "ar"));
     clearInterval(ticker);
     if (s.ends) { tick(); ticker = setInterval(tick, 500); }
-    const cur = $(".sheet [aria-current]");
-    if (cur) cur.parentElement.scrollLeft += cur.getBoundingClientRect().left - cur.parentElement.getBoundingClientRect().left - cur.parentElement.clientWidth / 2;
+    const cur = $(".sheet [aria-current]"), box = cur && cur.parentElement;
+    if (box && box.scrollWidth > box.clientWidth) box.scrollLeft += cur.getBoundingClientRect().left - box.getBoundingClientRect().left - box.clientWidth / 2;
   }
-  function sheet(s) {
-    return `<div class="sheet" aria-label="ورقة الإجابة">${s.items.map((x, i) => {
+  const doneText = (s, W) => W.done(s.items.filter(x => x.pick !== null).length, s.items.length);
+  const starBtn = q => { const on = !!Store.data.saved[q.id], W = WORDS[lang(q.sub)]; return `<button class="link star" data-star="${q.id}" aria-pressed="${on}">${svg("star")}${on ? W.starred : W.star}</button>`; };
+  function sheet(s, W) {
+    return `<div class="sheet">${s.items.map((x, i) => {
       const c = [x.pick !== null ? "done" : "", x.flag ? "later" : ""];
       if (s.mode === "study" && x.pick !== null) c.push(x.pick === 0 ? "right" : "wrong");
-      return `<button class="${c.join(" ").trim()}" data-jump="${i}" ${i === s.i ? 'aria-current="true"' : ""} aria-label="السؤال ${i + 1}${x.pick !== null ? "، أُجيب" : ""}${x.flag ? "، مؤجل" : ""}">${i + 1}</button>`;
+      return `<button class="${c.join(" ").trim()}" data-jump="${i}" ${i === s.i ? 'aria-current="true"' : ""} aria-label="${W.q} ${i + 1}${x.pick !== null ? ", " + W.answered : ""}${x.flag ? ", " + W.isLater : ""}">${i + 1}</button>`;
     }).join("")}</div>`;
   }
   function why(q, ok) {
-    return `<div class="why ${ok ? "good" : "bad"}"><h2>${ok ? "جوابك صحيح" : "الجواب: "}${ok ? "" : `<bdi>${esc(q.options[0])}</bdi>`}</h2><p>${mixed(q.why)}</p>${source(q)}</div>`;
+    const W = WORDS[lang(q.sub)];
+    return `<div class="why ${ok ? "good" : "bad"}"><h2>${ok ? W.good : W.bad + `<bdi>${optHtml(q, 0)}</bdi>`}</h2><p>${prose(q.sub, q.why)}</p>${source(q)}</div>`;
   }
   function source(q) {
-    if (!q.src) return `<p class="src pend">لم يُوثَّق هذا الجواب بمصدر بعد.</p>`;
-    return q.src[1] ? `<p class="src">المصدر: <a href="${esc(encodeURI(decodeURI(q.src[1])))}" target="_blank" rel="noopener"><bdi>${esc(q.src[0])}</bdi></a></p>` : "";
+    const W = WORDS[lang(q.sub)], l = lang(q.sub);
+    const issue = `${REPO}/issues/new?title=${encodeURIComponent("خطأ في سؤال")}&body=${encodeURIComponent(tx(q.text, l) + "\n\n" + q.id + "\n\n")}`;
+    return `<p class="src">${q.src && q.src[1] ? `${W.src}: <a href="${link(q.src[1])}" target="_blank" rel="noopener"><bdi>${esc(q.src[0])}</bdi></a> ` : ""}<a class="report" href="${esc(issue)}" target="_blank" rel="noopener">${W.report}</a></p>`;
   }
   function tick() {
     const s = Store.data.session, el = $("#time");
@@ -174,18 +301,18 @@
     const left = Math.max(0, Math.ceil((s.ends - Date.now()) / 1000));
     el.textContent = clock(left);
     el.classList.toggle("low", left <= 300);
-    if (!left) finish(true);
+    if (!left) { if ($("#ask").open) $("#ask").close("no"); finish(true); }
   }
   function choose(k) {
     const s = Store.data.session, it = s.items[s.i];
     if (s.mode === "study") {
       if (it.pick !== null) return;
       it.pick = k; Store.record(it.id, k === 0); run();
-      const w = $("#why"); if (w.getBoundingClientRect().bottom > innerHeight) w.scrollIntoView({ block: "nearest" });
+      const w = $("#why"); if (w.getBoundingClientRect().bottom > innerHeight - 80) w.scrollIntoView({ block: "center" });
     } else {
       it.pick = k; Store.save();
-      const b = $(`[data-jump="${s.i}"]`); b.classList.add("done");
-      $(".run > .center").textContent = `أجبت عن ${s.items.filter(x => x.pick !== null).length} من ${s.items.length}`;
+      $(`[data-jump="${s.i}"]`).classList.add("done");
+      $("#done").textContent = doneText(s, WORDS[lang(subject(s.sub))]);
     }
   }
   function go(i) {
@@ -193,17 +320,19 @@
     s.i = Math.max(0, Math.min(s.items.length - 1, i)); Store.save(); run(); top();
     $("#stem").focus({ preventScroll: true });
   }
-  function finish(auto) {
+  async function finish(auto) {
     const s = Store.data.session;
     if (!s || s.done) return;
-    clearInterval(ticker);
     if (!auto && s.mode === "exam") {
       const left = s.items.filter(x => x.pick === null).length;
-      if (left && !confirm(`بقي ${questions(left)} بلا جواب. هل تسلّم الآن؟`)) { ticker = setInterval(tick, 500); return; }
+      const en = lang(subject(s.sub)) === "en";
+      if (left && !await ask(en ? `${left} question${left > 1 ? "s are" : " is"} still unanswered. Submit now?` : `بقي ${questions(left)} بلا جواب. هل تسلّم الآن؟`, en ? "Submit" : "سلّم الآن", en ? "Keep working" : "أكمل الحل")) return;
+      if (s.done) return;
     }
+    clearInterval(ticker);
     if (s.mode === "exam") {
       s.items.forEach(x => Store.record(x.id, x.pick === 0));
-      Store.addExam({ sub: s.sub, at: Date.now(), pct: score(s).pct });
+      Store.addExam({ sub: s.sub, at: Date.now(), pct: score(s).pct, pass: s.pass || subject(s.sub).exam.pass });
     }
     s.done = true; s.auto = !!auto; s.took = Math.round((Math.min(Date.now(), s.ends || Infinity) - s.started) / 1000);
     Store.save(); result(); top();
@@ -211,13 +340,14 @@
   function score(s) {
     const base = s.mode === "exam" ? s.items : s.items.filter(x => x.pick !== null);
     const ok = base.filter(x => x.pick === 0).length;
-    return { ok, n: base.length, pct: base.length ? Math.round(ok / base.length * 100) : 0 };
+    return { ok, n: base.length, pct: pct(ok, base.length) };
   }
 
   /* ---------- النتيجة ---------- */
   function result() {
-    const s = Store.data.session, sub = subject(s.sub), r = score(s);
-    if (!r.n) { show(`<h1>لم تُجب عن أي سؤال</h1><a class="btn" href="#/">الرئيسية</a>`); return; }
+    const s = Store.data.session, sub = subject(s.sub), r = score(s), l = lang(sub), W = WORDS[l], ui = l === "en" ? "ltr" : "rtl";
+    document.body.dataset.page = "result";
+    if (!r.n) { show(`<div class="wrap" dir="${ui}"><h1>${W.zero}</h1><a class="btn" href="#/s/${sub.id}">${W.home}</a></div>`); return; }
     const by = new Map();
     s.items.forEach(x => {
       if (s.mode !== "exam" && x.pick === null) return;
@@ -226,66 +356,203 @@
     });
     const rows = [...by].sort((a, b) => a[1].ok / a[1].n - b[1].ok / b[1].n);
     const bad = s.items.filter(x => x.pick !== 0 && (s.mode === "exam" || x.pick !== null));
-    const pass = r.pct >= sub.exam.pass;
-    show(`<section class="score">
-        <p class="stamp ${pass ? "ok" : "no"}">${r.pct}%</p>
-        <div><h1>${s.auto ? "انتهى الوقت. " : ""}${r.ok} صحيحة من ${r.n}</h1>
-        ${s.mode === "exam" ? `<p>${pass ? "تجاوزت" : "لم تبلغ"} حد النجاح في هذا التدريب، وهو ${sub.exam.pass}%. استغرقت ${clock(s.took)}.</p>` : ""}</div>
-      </section>
-      <div class="acts">${bad.length ? `<button class="btn red" data-redo>أعد حل ما أخطأت فيه (${bad.length})</button>` : ""}<a class="btn alt" href="#/">الرئيسية</a></div>
-      <h2>نتيجتك حسب الموضوع</h2>
-      <ul class="bytopic">${rows.map(([t, v]) => `<li><a href="#/rules/${sub.id}/${t.id}"><bdi>${esc(t.title)}</bdi></a><span class="meter" aria-hidden="true"><span style="width:${v.ok / v.n * 100}%"></span></span><span>${v.ok} من ${v.n}</span></li>`).join("")}</ul>
-      ${bad.length ? `<h2>أخطاؤك مع الشرح</h2>${bad.map(x => card(Q.get(x.id), x.pick)).join("")}` : `<p class="lead">لا أخطاء. جرّب موضوعاً لم تتدرب عليه بعد.</p>`}`);
+    const mark = s.pass || sub.exam.pass, pass = r.pct >= mark;
+    show(`<div dir="${ui}" lang="${l}">
+      <section class="band"><div class="wrap score">
+        <p class="stamp ${pass ? "ok" : "no"}">${r.pct}<small>%</small></p>
+        <div><h1>${s.auto ? W.timeUp + " " : ""}${W.score(r.ok, r.n)}</h1>
+        ${s.mode === "exam" ? `<p>${pass ? W.pass(mark) : W.fail(mark)} ${W.took(clock(s.took))}</p>` : ""}
+        <div class="acts">${bad.length ? `<button class="btn" data-redo>${W.redo(bad.length)}</button>` : `<a class="btn" href="#/s/${sub.id}">${W.again}</a>`}<button class="btn alt" data-share>${W.share}</button><a class="btn alt" href="#/">${W.home}</a></div></div>
+      </div></section>
+      <div class="wrap">
+        <h2>${W.by}</h2>
+        <ul class="bytopic">${rows.map(([t, v]) => `<li><a href="#/rules/${t.key}">${title(t)}</a>${meter(v.ok, v.n)}<span class="num">${v.ok}/${v.n}</span></li>`).join("")}</ul>
+        ${bad.length ? `<h2>${W.mistakes}</h2><div class="cards">${bad.map(x => card(Q.get(x.id), x.pick)).join("")}</div>` : `<p class="lead">${W.none}</p>`}
+      </div></div>`, "النتيجة");
   }
-  function card(q, pick) {
-    return `<article class="miss"><div dir="${q.sub.dir}" lang="${q.sub.id}">${q.topic.passage ? `<p class="small">${esc(q.topic.title)}</p>` : ""}<p class="stem">${blanks(esc(q.text))}</p>
-      ${pick === undefined ? "" : pick === null ? `<p class="mine" dir="rtl" lang="ar">لم تُجب</p>` : `<p class="mine"><span class="sr">جوابك: </span><s>${esc(q.options[pick])}</s></p>`}
-      <p class="ans"><span class="sr">الصحيح: </span>${esc(q.options[0])}</p></div><p class="ex">${mixed(q.why)}</p>${source(q)}</article>`;
-  }
-
-  /* ---------- الأخطاء ---------- */
-  function mistakes() {
-    const ids = wrongIds();
-    show(`<a class="back" href="#/">الرئيسية</a><h1>أخطائي</h1>${ids.length ? `<p class="lead">يخرج السؤال من هنا حين تجيب عنه صحيحاً مرتين متتاليتين.</p>` +
-      BANK.map(sub => { const l = wrongIds(sub.id); return l.length ? `<h2>${sub.name}</h2><button class="btn red" data-fix="${sub.id}">تدرّب على ${questions(l.length)}</button>${l.map(id => card(Q.get(id))).join("")}` : ""; }).join("") +
-      `<p class="reset"><button class="link" data-reset>امسح كل تقدّمي من هذا الجهاز</button></p>` : `<p class="lead">لا توجد أخطاء محفوظة. حين تخطئ في سؤال ستجده هنا مع شرحه.</p><a class="btn" href="#/">ابدأ التدريب</a>`}`);
+  function card(q, mine) {
+    const l = lang(q.sub), W = WORDS[l], ui = l === "en" ? "ltr" : "rtl";
+    return `<article class="miss" dir="${ui}"><div dir="${qdir(q.sub)}" lang="${qlang(q.sub)}">${q.topic.passage ? `<p class="fine">${esc(q.topic.title)}</p>` : ""}<p class="stem">${stem(q)}</p>
+      ${mine === undefined ? "" : mine === null ? `<p class="mine" dir="${ui}" lang="${l}">${W.blank}</p>` : `<p class="mine"><span class="sr">${W.yours}: </span><s>${optHtml(q, mine)}</s></p>`}
+      <p class="ans"><span class="sr">${W.right}: </span>${optHtml(q, 0)}</p></div><p class="ex">${prose(q.sub, q.why)}</p>${source(q)}<div class="tools">${starBtn(q)}</div></article>`;
   }
 
-  /* ---------- القواعد ---------- */
-  function rules(focus) {
-    show(`<a class="back" href="#/">الرئيسية</a><h1>القواعد في سطرين</h1><p class="lead">خلاصة كل موضوع تجيء منه الأسئلة، مع رابط للشرح الموسّع.</p>
-      ${BANK.map(sub => `<h2>${sub.name}</h2>${sub.topics.map(t => `<section class="rule" id="r-${sub.id}-${t.id}"><h3><bdi>${esc(t.title)}</bdi></h3><p>${mixed(t.rule)}</p>
-        <p class="ract"><button class="link" data-topic="${sub.id}/${t.id}">تدرّب</button>${t.src && t.src[1] ? `<a href="${esc(encodeURI(decodeURI(t.src[1])))}" target="_blank" rel="noopener">الشرح الموسّع</a>` : ""}</p></section>`).join("")}`).join("")}`);
-    if (focus) { const el = document.getElementById("r-" + focus); if (el) { el.classList.add("hit"); el.scrollIntoView({ block: "center" }); } }
+  /* ---------- الأخطاء والمحفوظ ---------- */
+  function mistakes(tab) {
+    const box = tab === "saved" ? "saved" : "wrong", list = ids(box);
+    show(`<div class="wrap"><h1>${box === "saved" ? "الأسئلة المحفوظة" : "أخطائي"}</h1>
+      <nav class="tabs" aria-label="المراجعة"><a href="#/mistakes" ${box === "wrong" ? 'aria-current="page"' : ""}>أخطائي (${ids("wrong").length})</a><a href="#/mistakes/saved" ${box === "saved" ? 'aria-current="page"' : ""}>المحفوظة (${ids("saved").length})</a></nav>
+      ${list.length ? `<p class="lead">${box === "wrong" ? "يخرج السؤال من هنا حين تجيب عنه صحيحاً مرتين متتاليتين." : "أسئلة علّمتها بالنجمة لتعود إليها."}</p>` + BANK.map(sub => {
+        const m = ids(box, sub.id);
+        return m.length ? `<section><h2>${tx(sub.name, "ar")}</h2><button class="btn" data-${box === "wrong" ? "fix" : "kept"}="${sub.id}">تدرّب على ${questions(m.length)}</button><div class="cards">${m.map(id => card(Q.get(id))).join("")}</div></section>` : "";
+      }).join("") : `<p class="lead">${box === "wrong" ? "لا توجد أخطاء محفوظة. حين تخطئ في سؤال ستجده هنا مع شرحه." : "لم تحفظ أي سؤال بعد. اضغط «احفظ السؤال» أسفل أي سؤال."}</p><a class="btn" href="#/">ابدأ التدريب</a>`}</div>`, "أخطائي");
+  }
+
+  /* ---------- القواعد والبحث ---------- */
+  const norm = v => v.toLowerCase().replace(/[\u064b-\u0652\u0640]/g, "").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه");
+  function rules(subId, topicId) {
+    const sub = subject(subId) || BANK[0];
+    show(`<div class="wrap"><h1>القواعد</h1>
+      <form class="find" data-live role="search"><label class="sr" for="rq">ابحث في القواعد والأسئلة</label><input id="rq" type="search" placeholder="ابحث في القواعد والأسئلة" autocomplete="off" value="${esc(query)}"></form>
+      <div id="found"></div></div>`, "القواعد");
+    fill(sub);
+    if (topicId) { const el = document.getElementById("r-" + topicId); if (el) { el.classList.add("hit"); el.scrollIntoView({ block: "center" }); } }
+  }
+  let query = "";
+  function rule(t) {
+    const l = lang(t.sub);
+    return `<section class="rule" id="r-${t.id}" ${l === "en" ? 'dir="ltr" lang="en"' : ""}><h3>${title(t)}</h3><p>${prose(t.sub, t.rule)}</p>
+      <p class="ract"><button class="link" data-topic="${t.key}">${l === "en" ? "Practise" : "تدرّب"}</button>${t.src && t.src[1] ? `<a href="${link(t.src[1])}" target="_blank" rel="noopener">${l === "en" ? "Read more" : "الشرح الموسّع"}</a>` : ""}</p></section>`;
+  }
+  function fill(sub) {
+    const box = $("#found"), w = norm(query.trim()).split(/\s+/).filter(Boolean);
+    if (!w.length) {
+      box.innerHTML = `<nav class="tabs" aria-label="المواد">${BANK.map(b => `<a href="#/rules/${b.id}" ${b === sub ? 'aria-current="page"' : ""}>${tx(b.name, "ar")}</a>`).join("")}</nav>${sub.langs ? langSwitch(sub) : ""}
+        ${Object.entries(sub.areas).map(([k, n]) => `<h2><bdi>${esc(tx(n, lang(sub)))}</bdi></h2><div class="rules">${sub.topics.filter(t => t.area === k).map(rule).join("")}</div>`).join("")}`;
+      return;
+    }
+    const hit = v => { const s = norm([v].flat(3).join(" ")); return w.every(x => s.includes(x)); };
+    const ts = [...T.values()].filter(t => !t.passage && hit([t.title, t.rule])), qs = [...Q.values()].filter(q => hit([q.text, q.options, q.why]));
+    box.innerHTML = `<p class="lead" role="status">${ts.length + qs.length ? `وجدنا ${count(ts.length, "قاعدة واحدة", "قاعدتين", "قواعد", "قاعدة")} و${questions(qs.length)}.` : "لا نتائج. جرّب كلمة أقصر أو مرادفاً."}</p>
+      <div class="rules">${ts.map(rule).join("")}</div><div class="cards">${qs.slice(0, 30).map(q => card(q)).join("")}</div>${qs.length > 30 ? `<p class="fine">تظهر أول 30 نتيجة. أضف كلمة لتضييق البحث.</p>` : ""}`;
+  }
+  const langSwitch = sub => `<fieldset class="seg"><legend>لغة العرض</legend>${[["ar", "العربية"], ["en", "English"]].map(([k, n]) => `<label><input type="radio" name="lang" value="${k}" ${lang(sub) === k ? "checked" : ""}><span lang="${k}">${n}</span></label>`).join("")}</fieldset>`;
+
+  /* ---------- التقدّم ---------- */
+  function progress() {
+    const st = Store.data.stats, used = [...Q.values()].filter(q => st[q.id]);
+    const n = used.reduce((a, q) => a + st[q.id].n, 0), ok = used.reduce((a, q) => a + st[q.id].ok, 0), streak = Store.streak();
+    const weak = [...T.values()].map(t => { const u = t.list.filter(q => st[q.id]); return { t, n: u.reduce((a, q) => a + st[q.id].n, 0), ok: u.reduce((a, q) => a + st[q.id].ok, 0) }; })
+      .filter(x => x.n >= 3 && x.ok / x.n < 0.8).sort((a, b) => a.ok / a.n - b.ok / b.n).slice(0, 6);
+    const ex = Store.data.exams.filter(e => subject(e.sub));
+    show(`<div class="wrap"><h1>تقدّمي</h1>
+      ${n ? `<dl class="facts"><div><dt>أجوبة سجّلتها</dt><dd>${n}</dd></div><div><dt>نسبة الصحيح</dt><dd>${pct(ok, n)}%</dd></div><div><dt>أيام متتالية</dt><dd>${streak}</dd></div></dl>` : `<p class="lead">لا توجد أجوبة بعد. حل امتحاناً أو موضوعاً واحداً وستظهر أرقامك هنا.</p>`}
+      <h2>ما أتقنته</h2><ul class="bytopic">${BANK.map(s => { const l = all(s), m = l.filter(mastered).length; return `<li><a href="#/s/${s.id}">${tx(s.name, "ar")}</a>${meter(m, l.length)}<span class="num">${m}/${l.length}</span></li>`; }).join("")}</ul>
+      ${weak.length ? `<h2>مواضيع تحتاج إلى مراجعة</h2><ul class="bytopic">${weak.map(x => `<li><button class="link" data-topic="${x.t.key}">${title(x.t)}</button>${meter(x.ok, x.n)}<span class="num">${pct(x.ok, x.n)}%</span></li>`).join("")}</ul>` : ""}
+      ${ex.length ? `<h2>امتحاناتك</h2><ul class="bytopic exams">${ex.map(e => `<li><span>${tx(subject(e.sub).name, "ar")}<small>${date(e.at)}</small></span>${meter(+e.pct, 100)}<strong class="num ${e.pct >= (e.pass || 50) ? "ok" : "no"}">${+e.pct}%</strong></li>`).join("")}</ul>` : ""}
+      <h2>بياناتك</h2><p class="lead">كل شيء محفوظ على هذا الجهاز وحده. لنقله إلى جهاز آخر احفظ نسخة ثم افتحها هناك.</p>
+      <div class="acts"><button class="btn alt" data-export>احفظ نسخة</button><label class="btn alt">افتح نسخة<input class="sr" type="file" accept="application/json,.json" data-import></label><button class="btn red" data-reset>امسح تقدّمي</button></div></div>`, "تقدّمي");
+  }
+
+  /* ---------- دليل الامتحان ---------- */
+  function guide() {
+    const S = { nin: ["جامعة نينوى", "https://uoninevah.edu.iq/cc/en/الاختبار-الوطني/"], naj: ["الجامعة الإسلامية في النجف", "https://iunajaf.edu.iq/en/application-details-for-the-national-examinations/"], nah: ["جامعة النهرين", "https://cc.nahrainuniv.edu.iq/المنهاج/"] };
+    const a = k => `<a href="${link(S[k][1])}" target="_blank" rel="noopener">${S[k][0]}</a>`;
+    const pc = subject("pc"), ar = subject("ar");
+    const table = (cap, rows) => `<table><caption>${cap}</caption><thead><tr><th scope="col">الدراسة</th><th scope="col">حد النجاح</th></tr></thead><tbody>${rows.map(r => `<tr><th scope="row">${r[1]}</th><td>${r[2]}</td></tr>`).join("")}</tbody></table>`;
+    show(`<div class="wrap guide"><h1>دليل الامتحان الوطني</h1>
+      <p class="lead">جمعنا هذه المعلومات من مواقع الجامعات. قد تتغير بين دورة وأخرى، فراجع <a href="${PORTAL}" target="_blank" rel="noopener">بوابة الاختبارات الوطنية</a> قبل الحجز.</p>
+      <h2>شكل الامتحان</h2>
+      <ul class="plain"><li><strong>الحاسوب:</strong> 40 سؤالاً في 60 دقيقة. تذكر جامعة النهرين أن الاختبار كله بالإنكليزية، فتدرّب بها قبل موعدك ولو بدأت بالعربية.</li><li><strong>العربية:</strong> 60 سؤالاً في 60 دقيقة.</li><li><strong>الإنكليزية:</strong> ساعة واحدة. لم نجد عدد الأسئلة منشوراً، فاخترنا 40 سؤالاً للتدريب.</li></ul>
+      <h2>حدود النجاح</h2><div class="tables">${table("الحاسوب", pc.exam.levels)}${table("العربية", ar.exam.levels)}</div>
+      <h2>منهج الحاسوب</h2><p>خمسة محاور، ونوزع الأسئلة عليها بالتساوي لأن الوزن الرسمي لكل محور غير منشور.</p>
+      <dl class="syll"><div><dt>أساسيات الحاسوب و<bdi>Windows 10</bdi></dt><dd>أنواع الحواسيب ومكوناتها، والحماية والفيروسات، ورخص البرامج، وأنظمة التشغيل، وسطح المكتب والنوافذ، ولوحة التحكم، وتثبيت البرامج وإزالتها، والملفات والمجلدات.</dd></div>
+      <div><dt><bdi>Word 2016</bdi></dt><dd>إنشاء المستند وتحريره، وتنسيق النص والفقرات، وإعداد الصفحة، والتدقيق الإملائي، والطباعة.</dd></div>
+      <div><dt><bdi>PowerPoint 2016</bdi></dt><dd>الواجهة وطرائق التصميم، وأنواع الشرائح وإضافتها وتكرارها وإخفاؤها، والعناصر داخل الشريحة، والعرض النهائي.</dd></div>
+      <div><dt><bdi>Excel 2016</bdi></dt><dd>الواجهة والتحرير، والدوال، والتنسيق، والإعدادات والطباعة.</dd></div>
+      <div><dt>الإنترنت والبريد</dt><dd>الشبكات والويب، وإعدادات المتصفح، ومحركات البحث، والبريد الإلكتروني، وحماية الحاسوب، ومقدمة في الذكاء الاصطناعي.</dd></div></dl>
+      <h2>من أين جاءت الأسئلة؟</h2><p>كتبناها على مفردات المنهج، ولم ننقلها من ملازم أو بنوك أسئلة لها أصحاب. تحت كل جواب رابط إلى مصدره. وإن وجدت خطأ فاضغط «أبلغ عن خطأ» تحت السؤال.</p>
+      <h2>المصادر</h2><p>${a("nin")}، و${a("naj")}، و${a("nah")}.</p></div>`, "دليل الامتحان");
   }
 
   /* ---------- الأحداث ---------- */
-  main.addEventListener("change", e => { if (e.target.name === "o") choose(+e.target.value); });
-  main.addEventListener("click", e => {
+  main.addEventListener("change", e => {
+    const el = e.target;
+    if (el.name === "o") choose(+el.value);
+    else if (el.name === "lang") { Store.data.set.lang = el.value; Store.save(); render(); const r = $(`input[name=lang][value=${el.value}]`); if (r) r.focus(); }
+    else if (el.name === "level") { Store.data.set.level[el.dataset.sub] = el.value; Store.save(); }
+    else if (el.matches("[data-import]") && el.files[0]) {
+      const file = el.files[0];
+      file.text().then(async t => {
+        let d = null; try { d = JSON.parse(t); } catch (x) { /* ليس ملفنا */ }
+        if (!d || !d.stats || !Array.isArray(d.exams)) return toast("هذا الملف ليس نسخة من تدريب الوطني.");
+        if (!await ask("ستحل النسخة محل التقدّم الموجود على هذا الجهاز. هل تتابع؟", "افتح النسخة")) return;
+        toast(Store.restore(d, id => Q.has(id), id => !!subject(id)) ? "استُرجع تقدّمك." : "تعذّرت قراءة الملف."); progress();
+      });
+      el.value = "";
+    }
+  });
+  main.addEventListener("submit", e => {
+    e.preventDefault();
+    if (e.target.matches("[data-find]")) { query = $("#hq").value; location.hash = "#/rules"; }
+  });
+  main.addEventListener("input", e => { if (e.target.id === "rq") { query = e.target.value; fill(subject(route()[1]) || BANK[0]); } });
+  main.addEventListener("click", async e => {
     const b = e.target.closest("button"); if (!b) return;
     const d = b.dataset, s = Store.data.session;
-    const begin = fn => { if (s && !s.done && s.items.some(x => x.pick !== null) && !confirm("لديك حل لم يكتمل. هل تتركه وتبدأ من جديد؟")) return; fn(); };
-    if (d.exam) begin(() => { const u = subject(d.exam); start(u, pick(u.topics, u.exam.count), "exam", u.exam.minutes, u.name); });
-    else if (d.mix) begin(() => { const u = subject(d.mix); start(u, pick(u.topics, 20), "study", 0, u.name); });
-    else if (d.topic) begin(() => { const t = T.get(d.topic); start(t.sub, t.passage ? t.list : shuffle(t.list), "study", 0, t.title); });
-    else if (d.fix) begin(() => { const u = subject(d.fix); start(u, wrongIds(u.id).map(id => Q.get(id)), "study", 0, "مراجعة الأخطاء"); });
-    else if ("redo" in d) start(subject(s.sub), s.items.filter(x => x.pick !== 0 && (s.mode === "exam" || x.pick !== null)).map(x => Q.get(x.id)), "study", 0, "مراجعة الأخطاء");
+    const begin = async fn => { if (s && !s.done && s.items.some(x => x.pick !== null) && !await ask("لديك حل لم يكتمل. هل تتركه وتبدأ من جديد؟", "ابدأ من جديد")) return; fn(); };
+    const name = u => tx(u.name, "ar");
+    if (d.exam) begin(() => { const u = subject(d.exam); start(u, choosePaper(u, u.exam.count), "exam", u.exam.minutes, name(u)); });
+    else if (d.half) begin(() => { const u = subject(d.half); start(u, choosePaper(u, Math.round(u.exam.count / 2)), "exam", u.exam.minutes / 2, name(u)); });
+    else if (d.mix) begin(() => { const u = subject(d.mix); start(u, choosePaper(u, 20), "study", 0, name(u)); });
+    else if (d.fresh) begin(() => { const u = subject(d.fresh); start(u, fresh(u), "study", 0, name(u)); });
+    else if (d.topic) begin(() => { const t = T.get(d.topic); start(t.sub, t.passage ? t.list : shuffle(t.list), "study", 0, tx(t.title, "ar")); });
+    else if (d.fix || d.kept) begin(() => { const u = subject(d.fix || d.kept); start(u, ids(d.fix ? "wrong" : "saved", u.id).map(id => Q.get(id)), "study", 0, "مراجعة"); });
+    else if (d.daily) { dailyPick = +d.daily; $("#daily").outerHTML = daily(); }
+    else if (d.lang) { Store.data.set.lang = d.lang; Store.save(); run(); $("[data-lang]").focus(); }
+    else if (d.star) { Store.star(d.star); b.outerHTML = starBtn(Q.get(d.star)); $(`[data-star="${d.star}"]`).focus(); }
+    else if ("redo" in d) start(subject(s.sub), s.items.filter(x => x.pick !== 0 && (s.mode === "exam" || x.pick !== null)).map(x => Q.get(x.id)), "study", 0, "مراجعة");
     else if (d.go) go(s.i + +d.go);
     else if (d.jump) go(+d.jump);
-    else if ("flag" in d) { const it = s.items[s.i]; it.flag = !it.flag; Store.save(); run(); $("[data-flag]").focus(); }
+    else if ("flag" in d) flag();
     else if ("finish" in d) finish(false);
-    else if ("reset" in d && confirm("سيُمسح تقدّمك وأخطاؤك ونتائجك من هذا الجهاز ولا يمكن استرجاعها. هل تتابع؟")) { Store.reset(); mistakes(); }
+    else if ("share" in d) share();
+    else if ("export" in d) {
+      const u = URL.createObjectURL(new Blob([JSON.stringify(Object.assign({}, Store.data, { session: null }))], { type: "application/json" }));
+      const x = Object.assign(document.createElement("a"), { href: u, download: `watani-${Store.day()}.json` }); x.click(); setTimeout(() => URL.revokeObjectURL(u), 5000);
+    }
+    else if ("reset" in d && await ask("سيُمسح تقدّمك وأخطاؤك ونتائجك من هذا الجهاز ولا يمكن استرجاعها. هل تتابع؟", "امسح كل شيء")) { Store.reset(); progress(); }
+  });
+  function flag() { const s = Store.data.session, it = s.items[s.i]; it.flag = !it.flag; Store.save(); run(); $("[data-flag]").focus(); }
+  async function share() {
+    const s = Store.data.session, sub = subject(s.sub), r = score(s);
+    const text = lang(sub) === "en" ? `I scored ${r.pct}% in ${tx(sub.name, "en")} practice.` : `حصلت على ${r.pct}% في تدريب ${tx(sub.name, "ar")} للامتحان الوطني.`;
+    const url = location.protocol.startsWith("http") ? location.href.split("#")[0] : "";
+    try {
+      if (navigator.share) await navigator.share({ text, url });
+      else { await navigator.clipboard.writeText((text + " " + url).trim()); toast("نُسخت النتيجة."); }
+    } catch (x) { if (x.name !== "AbortError") toast("تعذّرت المشاركة من هذا المتصفح."); }
+  }
+  addEventListener("keydown", e => {
+    const s = Store.data.session;
+    if (route()[0] !== "run" || !s || s.done || e.ctrlKey || e.altKey || e.metaKey || $("#ask").open) return;
+    const radio = e.target.name === "o";
+    if (/^[1-4]$/.test(e.key)) { const r = document.querySelectorAll("input[name=o]")[e.key - 1]; if (r && !r.disabled) { r.checked = true; r.focus(); choose(+r.value); } }
+    else if ((e.key === "ArrowLeft" || e.key === "ArrowRight") && !radio) { const ltr = lang(subject(s.sub)) === "en"; go(s.i + ((e.key === "ArrowRight") === ltr ? 1 : -1)); }
+    else if (e.code === "KeyF" && s.mode === "exam") flag();
+    else return;
+    e.preventDefault();
   });
 
-  const route = () => location.hash.replace(/^#\/?/, "").split("/")[0];
+  /* المظهر: يتبع الجهاز ما لم يختر الطالب غيره. */
+  const themeBtn = $("#theme"), dark = matchMedia("(prefers-color-scheme: dark)");
+  function paint() {
+    let t = null; try { t = localStorage.getItem("watani.theme"); } catch (e) { /* لا تخزين */ }
+    const on = t ? t === "dark" : dark.matches;
+    document.documentElement.dataset.theme = on ? "dark" : "light";
+    themeBtn.setAttribute("aria-label", on ? "المظهر الفاتح" : "المظهر الداكن");
+    $("meta[name=theme-color]").content = on ? "#1b1b1f" : "#ffc933";
+  }
+  themeBtn.addEventListener("click", () => { try { localStorage.setItem("watani.theme", document.documentElement.dataset.theme === "dark" ? "light" : "dark"); } catch (e) { /* لا تخزين */ } paint(); });
+  dark.addEventListener("change", paint);
+  paint();
+
+  document.querySelectorAll("[data-icon]").forEach(e => e.insertAdjacentHTML("afterbegin", svg(e.dataset.icon)));
+  const route = () => location.hash.replace(/^#\/?/, "").split("/");
   function render() {
     clearInterval(ticker);
-    const p = location.hash.replace(/^#\/?/, "").split("/");
-    document.body.dataset.page = p[0] || "home";
-    if (p[0] === "practice") practice(p[1]);
+    if ($("#ask").open) $("#ask").close("no");
+    const p = route();
+    if (p[0] !== "rules") query = p[0] ? "" : query;
+    const s = Store.data.session;
+    document.body.dataset.page = p[0] === "run" && s && !s.done ? "run" : p[0] || "home";
+    document.querySelectorAll("[data-nav]").forEach(a => { if (a.dataset.nav === (p[0] === "s" ? "" : p[0])) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+    if (p[0] === "s" || p[0] === "practice") subjectPage(p[1]);
     else if (p[0] === "run") run();
-    else if (p[0] === "mistakes") mistakes();
-    else if (p[0] === "rules") rules(p[2] ? p[1] + "-" + p[2] : "");
+    else if (p[0] === "mistakes") mistakes(p[1]);
+    else if (p[0] === "rules") rules(p[1], p[2]);
+    else if (p[0] === "progress") progress();
+    else if (p[0] === "guide") guide();
     else home();
   }
   addEventListener("hashchange", () => { top(); render(); });
