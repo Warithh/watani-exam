@@ -1,6 +1,18 @@
-# تدريب الوطني
+# Watani Exam · تدريب الوطني
 
-**الموقع:** https://warithh.github.io/watani-exam/
+Practice site for the Iraqi national exam in Arabic and English. Every question has an explanation and a source, and the ones a student misses are kept on the device until they are mastered. It works offline after the first visit and needs no account.
+
+**[Open the site](https://warithh.github.io/watani-exam/)**
+
+![Home page](docs/screenshot.png)
+
+- **Full exam** with a timer: 60 questions for Arabic, 40 for English with reading passages
+- **Practice by topic** with the explanation after each question
+- **My mistakes:** a question leaves the list after two correct answers in a row
+
+Plain HTML, CSS and JavaScript with no build step. `node tools/check.mjs` rejects any question that has no source.
+
+## بالعربية
 
 تدريب على الامتحان الوطني العراقي في العربية والإنكليزية. لكل سؤال شرح، وما يخطئ فيه الطالب يُحفظ على جهازه حتى يتقنه. يعمل دون إنترنت بعد أول زيارة، وبلا حساب.
 
@@ -9,7 +21,7 @@
 - **أخطائي**: يخرج السؤال منها بعد جوابين صحيحين متتاليين
 - **القواعد**: خلاصة كل موضوع ورابط شرحه
 
-## التشغيل
+### التشغيل
 
 ```bash
 npx serve .
