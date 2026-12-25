@@ -134,22 +134,17 @@ BANK.push({
         ["\"You should get some sleep before the exam.\" The speaker is:", ["giving advice", "asking for permission", "apologizing", "making an offer"], "should هنا للنصيحة.", "advice"],
         ["\"If I were you, I would take more exercise.\" The speaker is:", ["giving advice", "expressing ability", "making a request", "apologizing"], "المتكلم يضع نفسه مكان السامع لينصحه.", "ifiwere"],
         ["\"I'm terribly sorry for being late. I missed the bus.\" The speaker is:", ["apologizing", "complaining", "refusing", "inviting"], "sorry for مع سبب التأخر اعتذار.", "apology"],
-        ["\"You must be joking! That can't be true.\" The speaker is:", ["expressing disbelief", "giving permission", "making a suggestion", "apologizing"], "المتكلم لا يصدّق ما سمعه.", "talk"],
-        ["\"Don't worry! I'm sure everything will be fine.\" The speaker is:", ["reassuring someone", "warning someone", "inviting someone", "blaming someone"], "المتكلم يطمئن السامع.", "talk"]
+        ["\"You must be joking! That can't be true.\" The speaker is:", ["expressing disbelief", "giving permission", "making a suggestion", "apologizing"], "المتكلم لا يصدّق ما سمعه.", "joking"]
       ] },
     { id: "conv", area: "functions", title: "الرد المناسب",
       rule: "اقرأ الجملة الأولى واسأل: هل هي خبر سار أم سيئ أم دعوة أم اعتذار؟ ثم اختر الرد الذي يناسبها ويحفظ الأدب.",
       src: null,
       q: [
-        ["A: \"I've just passed my driving test!\" B: ______", ["Congratulations!", "Never mind!", "I'm sorry to hear that.", "Good luck!"], "الخبر سار وقد تم، فالرد تهنئة. أما Good luck فتقال قبل الامتحان.", "talk"],
+        ["A: \"I've just passed my driving test!\" B: ______", ["Congratulations!", "Never mind!", "I'm sorry to hear that.", "Good luck!"], "الخبر سار وقد تم، فالرد تهنئة. أما Good luck فتقال قبل الامتحان.", "congrats"],
         ["A: \"I'm sorry I'm late.\" B: ______", ["That's all right.", "Congratulations!", "You're welcome.", "Yes, please."], "الرد المهذب على الاعتذار يقبله. أما You're welcome فرد على الشكر.", "apology"],
-        ["A: \"How do you do?\" B: ______", ["How do you do?", "I do my homework.", "I'm a teacher.", "Yes, I do."], "تحية رسمية عند أول لقاء، ويُرد عليها بمثلها.", "talk"],
+        ["A: \"How do you do?\" B: ______", ["How do you do?", "I do my homework.", "I'm a teacher.", "Yes, I do."], "تحية رسمية عند أول لقاء، ويُرد عليها بمثلها.", "howdo"],
         ["A: \"Would you like some more coffee?\" B: ______", ["No, thanks. I've had enough.", "No, I'm not.", "Yes, I like.", "You're welcome."], "نقبل العرض بـ Yes, please ونرفضه بـ No, thanks.", "offer"],
-        ["A: \"I've lost my wallet!\" B: ______", ["Oh no! Where did you last see it?", "Well done!", "You're welcome.", "That's great news."], "الخبر سيئ، والرد يبدي الاهتمام ويساعد.", "talk"],
-        ["A: \"Can I speak to Dr. Ahmed, please?\" B: ______", ["I'm afraid he isn't available. Can I take a message?", "Yes, you can speak well.", "No, I am not speaking.", "He is a doctor."], "رد هاتفي مهذب حين لا يكون الشخص موجوداً.", "talk"],
-        ["A: \"Excuse me. How do I get to the nearest bank?\" B: ______", ["Go straight ahead and turn left.", "By working hard.", "It opens at eight.", "Yes, it is near."], "السؤال عن الطريق، لا عن الموعد أو القرب.", "talk"],
-        ["A: \"Let's go swimming this afternoon.\" B: \"______ I have to study.\"", ["I'm afraid I can't.", "That's a great idea!", "I'd love to.", "Yes, let's."], "الجملة التالية تذكر عذراً، فالرد اعتذار عن قبول الاقتراح.", "talk"],
-        ["A: \"Thank you for all your help.\" B: ______", ["You're welcome.", "Yes, please.", "Never.", "Congratulations!"], "You're welcome هو الرد المعتاد على الشكر.", "talk"]
+        ["A: \"Thank you for all your help.\" B: ______", ["You're welcome.", "Yes, please.", "Never.", "Congratulations!"], "You're welcome هو الرد المعتاد على الشكر.", "welcome"]
       ] },
     { id: "read-shop", area: "reading", title: "The Repair Shop",
       rule: "اقرأ السؤال أولاً، ثم ابحث في القطعة عن الجملة التي تجيب عنه بالتحديد.",

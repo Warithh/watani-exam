@@ -1,5 +1,5 @@
 /* غيّر الرقم مع كل نشر حتى يحمّل المتصفح النسخة الجديدة. */
-const CACHE = "watani-1";
+const CACHE = "watani-2";
 const FILES = ["./", "index.html", "css/app.css", "js/store.js", "js/app.js", "data/refs.js", "data/arabic.js", "data/english.js",
   "fonts/plex-400.ttf", "fonts/plex-700.ttf", "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png", "manifest.webmanifest"];
 self.addEventListener("install", e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
