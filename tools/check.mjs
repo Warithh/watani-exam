@@ -2,7 +2,7 @@
 import fs from "node:fs"; import vm from "node:vm";
 const root = new URL("..", import.meta.url), read = f => fs.readFileSync(new URL(f, root), "utf8");
 const ctx = { window: {} }; ctx.window = ctx; vm.createContext(ctx);
-["data/refs.js", "data/arabic.js", "data/english.js", "data/computer.js"].forEach(f => vm.runInContext(read(f), ctx));
+["data/refs.js", "data/arabic.js", "data/english.js", "data/computer.js", "data/arabic-2.js", "data/english-2.js", "data/computer-2.js"].forEach(f => vm.runInContext(read(f), ctx));
 const errs = [], seen = new Set(), count = {}; let total = 0;
 /* السؤال ثنائي اللغة يُفحص مرتين، مرة لكل لغة. */
 const versions = (s, t, o, w) => s.langs ? s.langs.map((_, i) => [t[i], Array.isArray(o[0]) ? o[i] : o, w[i]]) : [[t, o, w]];

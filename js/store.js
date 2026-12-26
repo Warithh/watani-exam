@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   const KEY = "watani.v1";
-  const empty = () => ({ stats: {}, wrong: {}, saved: {}, days: {}, exams: [], session: null, set: { lang: "ar", level: {} } });
+  const empty = () => ({ stats: {}, wrong: {}, saved: {}, days: {}, exams: [], forms: {}, essays: {}, session: null, set: { lang: "ar", level: {} } });
   let data = empty();
   const plain = v => v && typeof v === "object" && !Array.isArray(v) ? v : {};
   try {
@@ -47,7 +47,9 @@
       for (const [id, v] of Object.entries(plain(f.wrong))) if (knownQ(id)) next.wrong[id] = { streak: int(plain(v).streak, 1) };
       for (const id of Object.keys(plain(f.saved))) if (knownQ(id)) next.saved[id] = 1;
       for (const [d, n] of Object.entries(plain(f.days))) if (/^\d{4}-\d\d-\d\d$/.test(d)) next.days[d] = int(n, 1e6);
-      next.exams = f.exams.map(plain).filter(e => knownS(e.sub)).slice(0, 30).map(e => ({ sub: e.sub, at: int(e.at, 8e15), pct: int(e.pct, 100), pass: int(e.pass || 50, 100) }));
+      next.exams = f.exams.map(plain).filter(e => knownS(e.sub)).slice(0, 30).map(e => ({ sub: e.sub, at: int(e.at, 8e15), pct: int(e.pct, 100), pass: int(e.pass || 50, 100), form: int(e.form, 99) }));
+      for (const [k, v] of Object.entries(plain(f.forms))) { const m = /^([a-z]+)-\d{1,2}$/.exec(k); if (m && knownS(m[1])) next.forms[k] = int(v, 100); }
+      for (const [k, v] of Object.entries(plain(f.essays))) if (/^\d{1,2}$/.test(k) && typeof v === "string") next.essays[k] = v.slice(0, 6000);
       next.set = data.set; data = next; save();
       return true;
     },

@@ -38,3 +38,9 @@ window.REFS = {
   "welcome": ["Cambridge Dictionary, You're welcome", "https://dictionary.cambridge.org/dictionary/english/you-re-welcome"],
   "passage": ["نص القطعة نفسه", null]
 };
+
+/* توسعة البنك: ADD(المادة، معرّف الموضوع، [أسئلة]) أو ADD(المادة، {موضوع جديد}). */
+window.ADD = (sub, topic, q) => {
+  const s = window.BANK.find(x => x.id === sub);
+  if (typeof topic === "object") s.topics.push(topic); else s.topics.find(x => x.id === topic).q.push(...q);
+};
