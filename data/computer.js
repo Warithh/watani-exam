@@ -109,7 +109,7 @@ Object.assign(window.REFS, {
 window.BANK = window.BANK || [];
 BANK.push({
   id: "pc", name: ["الحاسوب", "Computer skills"], dir: "rtl", langs: ["ar", "en"],
-  exam: { count: 40, minutes: 60, pass: 50, even: true,
+  exam: { count: 40, minutes: 60, pass: 50, share: { basics: 8, word: 8, ppt: 8, excel: 8, net: 8 },
     note: "الاختبار الرسمي بالإنكليزية بحسب جامعة النهرين. ابدأ بالعربية لتفهم، ثم أعد التدريب بالإنكليزية قبل موعدك.",
     levels: [["mh", "ماجستير إنساني", 50], ["ph", "دكتوراه إنساني", 55], ["ms", "ماجستير علمي", 60], ["ps", "دكتوراه علمي", 65], ["mc", "ماجستير حاسوب", 70], ["pc", "دكتوراه حاسوب", 75]] },
   areas: { basics: ["أساسيات الحاسوب وWindows 10", "Computer basics and Windows 10"], word: ["Word 2016", "Word 2016"], ppt: ["PowerPoint 2016", "PowerPoint 2016"], excel: ["Excel 2016", "Excel 2016"], net: ["الإنترنت والبريد الإلكتروني", "Internet and email"] },

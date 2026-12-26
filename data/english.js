@@ -2,8 +2,8 @@
 window.BANK = window.BANK || [];
 BANK.push({
   id: "en", name: "اللغة الإنكليزية", dir: "ltr",
-  exam: { count: 40, minutes: 60, pass: 50, note: "لم نجد مصدراً رسمياً لعدد أسئلة الإنكليزية، فاخترنا 40." },
-  areas: { grammar: "القواعد", functions: "وظائف اللغة والمحادثة", reading: "القطع" },
+  exam: { count: 40, minutes: 60, pass: 50, share: { grammar: 10, reading: 10, functions: 10, conversation: 10 }, note: "الأقسام وعدد الأسئلة بحسب دراسة منشورة لباحثين من جامعة ديالى عام 2024." },
+  areas: { grammar: "القواعد", reading: "القطع", functions: "وظائف اللغة", conversation: "المحادثة" },
   topics: [
     { id: "cond", area: "grammar", title: "الجمل الشرطية",
       rule: "النوع الأول: if + مضارع بسيط، ثم will + فعل. الثاني: if + ماضٍ بسيط، ثم would + فعل. الثالث: if + had + تصريف ثالث، ثم would have + تصريف ثالث.",
@@ -136,7 +136,7 @@ BANK.push({
         ["\"I'm terribly sorry for being late. I missed the bus.\" The speaker is:", ["apologizing", "complaining", "refusing", "inviting"], "sorry for مع سبب التأخر اعتذار.", "apology"],
         ["\"You must be joking! That can't be true.\" The speaker is:", ["expressing disbelief", "giving permission", "making a suggestion", "apologizing"], "المتكلم لا يصدّق ما سمعه.", "joking"]
       ] },
-    { id: "conv", area: "functions", title: "الرد المناسب",
+    { id: "conv", area: "conversation", title: "الرد المناسب",
       rule: "اقرأ الجملة الأولى واسأل: هل هي خبر سار أم سيئ أم دعوة أم اعتذار؟ ثم اختر الرد الذي يناسبها ويحفظ الأدب.",
       src: null,
       q: [
