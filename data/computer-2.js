@@ -26,6 +26,22 @@
     "x-wrap": ["Microsoft Support, Wrap text in a cell", MS + "excel/wrap-text-in-a-cell-in-excel"],
     "x-data": ["Microsoft Support, Enter and format data", MS + "excel/enter-and-format-data"],
     "x-xkeys": ["Microsoft Support, Keyboard shortcuts in Excel", MS + "accessibility/excel/keyboard-shortcuts-in-excel"],
+    "x-dropcap": ["Microsoft Support, Insert a drop cap", MS + "office/insert-a-drop-cap-817fd19f-40fe-4b73-95e8-f3c0f5e01278"],
+    "x-columns": ["Microsoft Support, Create multiple columns in Word", MS + "office/create-newsletter-columns-3a00e688-253d-456e-9481-661fdd5b724b"],
+    "x-foot": ["Microsoft Support, Insert footnotes and endnotes in Word", MS + "word/training/insert-footnotes-and-endnotes-in-word"],
+    "x-water": ["Microsoft Support, Insert a watermark", MS + "word/training/insert-a-watermark"],
+    "x-track": ["Microsoft Support, Track changes in Word", MS + "word/training/track-changes-in-word"],
+    "x-group": ["Microsoft Support, Group or ungroup shapes", MS + "office/graphics-visuals/group-or-ungroup-shapes-pictures-or-other-objects"],
+    "x-crop": ["Microsoft Support, Crop a picture in Office", MS + "office/graphics-visuals/crop-a-picture-in-office"],
+    "x-sections": ["Microsoft Support, Organize your slides into sections", MS + "powerpoint/training/organize-your-powerpoint-slides-into-sections"],
+    "x-alt": ["Microsoft Support, Make your presentations accessible", MS + "accessibility/powerpoint/make-your-powerpoint-presentations-accessible-to-people-with-disabilities"],
+    "x-chart": ["Microsoft Support, Use charts and graphs in your presentation", MS + "office/use-charts-and-graphs-in-your-presentation-c74616f1-a5b2-4a37-8695-fbcc043bf526"],
+    "x-ppsx": ["Microsoft Support, Start a presentation automatically", MS + "office/start-a-presentation-automatically-with-a-powerpoint-show-567ae717-f3cd-4476-9134-c565fb26438f"],
+    "x-kiosk": ["Microsoft Support, Create a self-running presentation", MS + "powerpoint/training/create-a-self-running-presentation"],
+    "x-laser": ["Microsoft Support, Turn your mouse into a laser pointer", MS + "powerpoint/turn-your-mouse-into-a-laser-pointer"],
+    "x-video": ["Microsoft Support, Turn your presentation into a video", MS + "powerpoint/turn-your-presentation-into-a-video"],
+    "x-trim": ["Microsoft Support, Trim a video, music clip, or sound clip", MS + "powerpoint/trim-a-video-music-clip-or-sound-clip-in-powerpoint"],
+    "x-trans": ["Microsoft Support, Add, change, or remove transitions", MS + "powerpoint/training/add-change-or-remove-transitions-between-slides"],
     "x-table": ["Microsoft Support, Overview of Excel tables", MS + "excel/overview-of-excel-tables"]
   });
 
@@ -333,5 +349,43 @@
     D("print3 vr plotter projector", "صنع مجسم حقيقي من نموذج رقمي بإضافة المادة طبقة فوق طبقة يسمى:", "Building a real object from a digital 3D model by adding material is called:", "الطباعة ثلاثية الأبعاد تصنع الجسم من نموذج رقمي.", "3D printing constructs a three-dimensional object from a digital model.", "3D printing"),
     D("algo db macro font", "خطوات محددة ومنتهية لحل مسألة تسمى:", "A finite sequence of exact instructions for solving a problem is an:", "الخوارزمية تعليمات منتهية العدد لحل نوع من المسائل.", "An algorithm is a finite sequence of rigorous instructions.", "Algorithm"),
     D("db algo clip html", "مجموعة منظمة من البيانات، مثل سجلات الطلبة، يديرها نظام خاص. ما اسمها؟", "An organized collection of data, such as student records, managed by special software is a:", "قاعدة البيانات مجموعة منظمة يديرها نظام إدارة قواعد البيانات.", "A database is an organized collection of data managed by a DBMS.", "Database")
+  ]);
+  /* توسعة ثانية: تكفي سبعة نماذج بلا تكرار */
+  ADD("pc", "wordformat", [
+    N(["Ctrl + Shift + +", "Ctrl + Shift + L", "Ctrl + Shift + 8", "Ctrl + E"], "أي اختصار يكتب رقماً مرتفعاً مثل x²؟", "Which shortcut makes superscript text, as in x²?", "Ctrl + Shift مع علامة الجمع للنص المرتفع (Superscript).", "Ctrl + Shift with the plus sign applies superscript.", "c-wordkeys"),
+    N(["Ctrl + ]", "Ctrl + U", "Ctrl + E", "Ctrl + J"], "أي اختصار يكبّر حجم الخط نقطة واحدة؟", "Which shortcut increases the font size by one point?", "مفتاح القوس المغلق مع Ctrl يكبّر الخط نقطة، ومفتاح القوس المفتوح يصغّره.", "Ctrl + ] increases the size by one point.", "c-wordkeys"),
+    N(["Drop Cap", "WordArt", "Watermark", "Footnote"], "ما الأداة التي تجعل أول حرف في الفقرة كبيراً يمتد على عدة أسطر؟", "Which tool makes the first letter of a paragraph large, across several lines?", "Drop Cap في تبويب Insert، وتُستعمل في بداية الفصول والمقالات.", "Drop Cap is on the Insert tab.", "x-dropcap"),
+    S(["Layout ثم Columns", "Insert ثم Table", "View ثم Zoom", "Review ثم Track Changes"], ["Layout > Columns", "Insert > Table", "View > Zoom", "Review > Track Changes"], "كيف تجعل النص في عمودين كالجريدة؟", "How do you set text in two columns, like a newspaper?", "Columns في تبويب Layout، ويمكن تطبيقها على جزء من النص.", "Columns is on the Layout tab and can apply to part of the text.", "x-columns")
+  ]);
+  ADD("pc", "wordprint", [
+    N(["References", "Home", "View", "Design"], "في أي تبويب تجد Insert Footnote؟", "On which tab is Insert Footnote?", "الحواشي والمراجع في تبويب References.", "Footnotes and endnotes are on the References tab.", "x-foot"),
+    S(["الحاشية السفلية أسفل الصفحة، والختامية في آخر المستند", "الحاشية السفلية في آخر المستند، والختامية أسفل الصفحة", "كلتاهما في أعلى الصفحة", "لا فرق بينهما"], ["A footnote is at the bottom of the page, an endnote at the end of the document", "A footnote is at the end of the document, an endnote at the bottom of the page", "Both are at the top of the page", "There is no difference"], "ما الفرق بين Footnote وEndnote؟", "What is the difference between a footnote and an endnote?", "كلمة foot تدل على أسفل الصفحة، وend على نهاية المستند.", "Foot points to the bottom of the page and end to the end of the document.", "x-foot"),
+    N(["Watermark", "Header", "Drop Cap", "Footnote"], "تريد كلمة DRAFT باهتة خلف النص في كل الصفحات. ماذا تستعمل؟", "You want a pale word DRAFT behind the text on every page. What do you use?", "Watermark في تبويب Design، وفيها DRAFT وCONFIDENTIAL جاهزتان.", "Watermark is on the Design tab, with DRAFT and CONFIDENTIAL ready to use.", "x-water")
+  ]);
+  ADD("pc", "wordedit", [
+    N(["Track Changes", "Format Painter", "Mail Merge", "Word Count"], "يراجع زميلك تقريرك، وتريد أن ترى كل ما حذفه وأضافه. ماذا يشغّل قبل أن يبدأ؟", "A colleague is reviewing your report and you want to see every deletion and addition. What should they turn on first?", "Track Changes في تبويب Review، ثم تقبل كل تعديل أو ترفضه.", "Track Changes is on the Review tab. You then accept or reject each change.", "x-track"),
+    N(["Ctrl + K", "Ctrl + H", "Ctrl + L", "Ctrl + D"], "أي اختصار يضيف رابطاً (Hyperlink) إلى النص المحدد في Word؟", "Which shortcut adds a hyperlink to the selected text in Word?", "Ctrl + K يفتح نافذة إدراج الرابط.", "Ctrl + K opens the Insert Hyperlink dialog.", "c-wordkeys")
+  ]);
+  ADD("pc", "pptbuild", [
+    N(["Ctrl + G", "Ctrl + M", "Ctrl + K", "Ctrl + E"], "حددت ثلاثة أشكال وتريد تحريكها كشكل واحد. أي اختصار يجمعها؟", "You selected three shapes and want to move them as one. Which shortcut groups them?", "Ctrl + G يجمع (Group)، وCtrl + Shift + G يفك التجميع.", "Ctrl + G groups and Ctrl + Shift + G ungroups.", "x-group"),
+    N(["Ctrl + Shift + D", "Ctrl + Shift + G", "Ctrl + N", "Ctrl + Z"], "أي اختصار ينسخ الشريحة المحددة ويضع النسخة بعدها؟", "Which shortcut makes a copy of the selected slide?", "حرف D من Duplicate، أي تكرار.", "D stands for duplicate.", "x-pcreate"),
+    N(["Crop", "Group", "Trim Video", "Apply To All"], "في الصورة جزء على الطرف لا تحتاجه. أي أداة تقصه؟", "A picture has an edge you do not need. Which tool cuts it off?", "Crop تقص أطراف الصورة بسحب المقابض السوداء.", "Crop trims the edges when you drag the black handles.", "x-crop"),
+    S(["تنظيم الشرائح في مجموعات لها أسماء", "حذف الشرائح القديمة", "تغيير لون الشرائح", "طباعة الملاحظات"], ["To organize slides into named groups", "To delete old slides", "To change the colour of slides", "To print the notes"], "ما فائدة الأقسام (Sections) في عرض طويل؟", "What are sections for in a long presentation?", "الأقسام مثل المجلدات: تجمع الشرائح ولها أسماء.", "Sections work like folders for your slides.", "x-sections"),
+    S(["نص يقرؤه قارئ الشاشة لمن لا يرى الصورة", "الفيديو والصوت من الحاسوب", "عنوان الشريحة", "اسم ملف الصورة"], ["Text that a screen reader reads to people who cannot see the picture", "Video and sound from the computer", "The title of the slide", "The file name of the picture"], "ما النص البديل (Alt Text) للصورة؟", "What is a picture's alt text?", "يصف النص البديل الصورة بإيجاز لمن يستعمل قارئ الشاشة.", "Alt text briefly describes the picture for people who use a screen reader.", "x-alt"),
+    N(["Insert > Chart", "Design > Slide Size", "View > Outline View", "Review > Spelling"], "كيف تضيف مخططاً بيانياً إلى شريحة؟", "How do you add a chart to a slide?", "بعد اختيار النوع تظهر ورقة بيانات تكتب فيها أرقامك.", "After you pick a type, a data sheet opens for your numbers.", "x-chart")
+  ]);
+  ADD("pc", "pptshow", [
+    S(["عرضاً يبدأ مباشرة بملء الشاشة", "صورة لكل شريحة", "مستند Word", "ملفاً مضغوطاً"], ["A show that starts full screen", "A picture of each slide", "A Word document", "A compressed folder"], "ماذا يفتح ملف .ppsx على حاسوب Windows عند النقر المزدوج عليه؟", "What opens when you double-click a .ppsx file on a Windows computer?", "PowerPoint Show يفتح في العرض مباشرة، لا في وضع التحرير.", "A PowerPoint Show opens as a slide show, not in editing view.", "x-ppsx"),
+    N(["Set Up Slide Show", "Slide Size", "Slide Sorter", "Reuse Slides"], "تريد عرضاً يعيد نفسه وحده في معرض حتى يضغط أحد Esc. من أين تضبطه؟", "You want a show that repeats by itself at an exhibition until someone presses Esc. Where do you set this?", "في Set Up Slide Show تختار الإعادة المستمرة.", "Set Up Slide Show has the option to loop continuously.", "x-kiosk"),
+    S(["تضغط Ctrl مع زر الفأرة الأيسر وتسحب", "تضغط Esc مرتين", "تضغط F2", "تنقر مرتين على العنوان"], ["Hold Ctrl and drag with the left mouse button", "Press Esc twice", "Press F2", "Double-click the title"], "كيف تجعل الفأرة مؤشر ليزر أثناء العرض؟", "How do you turn the mouse into a laser pointer during a show?", "تظهر نقطة ملونة تشير بها إلى ما تشرحه.", "A coloured dot appears so that you can point at the content.", "x-laser"),
+    N(["Export > Create a Video", "Insert > Video", "View > Slide Master", "Home > New Slide"], "تريد إرسال العرض ملف فيديو لمن لا يملك PowerPoint. ماذا تختار؟", "You want to send the presentation as a video to someone without PowerPoint. What do you choose?", "من File ثم Export ثم Create a Video، والصيغة المفضلة MP4.", "Choose File, Export, Create a Video. MP4 is the recommended format.", "x-video")
+  ]);
+  ADD("pc", "pptmotion", [
+    N(["Trim Video", "Crop", "Hide Slide", "Group"], "أدرجت فيديو من حاسوبك وتريد حذف ثوانيه الأولى. أي أداة تستعمل؟", "You inserted a video from your computer and want to cut its first seconds. Which tool do you use?", "Trim Video تحدد نقطة البداية ونقطة النهاية.", "Trim Video sets a new start and end point.", "x-trim"),
+    N(["Playback", "Design", "Review", "View"], "حددت الفيديو. في أي تبويب تجد Trim Video؟", "You selected a video. On which tab is Trim Video?", "يظهر تبويب Playback حين تحدد فيديو أو صوتاً.", "The Playback tab appears when you select a video or sound.", "x-trim"),
+    N(["Apply To All", "Effect Options", "Preview", "None"], "اخترت انتقالاً وتريده لكل الشرائح. على ماذا تضغط؟", "You chose a transition and want it on every slide. What do you click?", "Apply To All يطبق الانتقال على العرض كله.", "Apply To All adds the transition to the whole presentation.", "x-trans"),
+    S(["انتقال واحد", "انتقالان", "ثلاثة", "بلا حد"], ["One", "Two", "Three", "No limit"], "كم انتقالاً (Transition) يمكن أن يكون للشريحة الواحدة؟", "How many transitions can one slide have at a time?", "إذا اخترت انتقالاً آخر حلّ محل الأول.", "Choosing another transition replaces the first one.", "x-trans"),
+    N(["None", "Fade", "Preview", "Duration"], "ماذا تختار من قائمة الانتقالات لتزيل الانتقال عن شريحة؟", "What do you choose in the transitions gallery to remove a transition from a slide?", "None تعني بلا انتقال.", "None means no transition.", "x-trans"),
+    S(["After مع عدد الثواني", "On Mouse Click", "Apply To All", "Effect Options"], ["After, with a number of seconds", "On Mouse Click", "Apply To All", "Effect Options"], "تريد أن تنتقل الشريحة وحدها بعد 10 ثوانٍ. ماذا تحدد في تبويب Transitions؟", "You want a slide to move on by itself after 10 seconds. What do you set on the Transitions tab?", "في Advance Slide خياران: عند النقر، أو بعد عدد من الثواني.", "Advance Slide has two choices: on a click, or after some seconds.", "x-trans")
   ]);
 })();

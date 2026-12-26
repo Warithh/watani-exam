@@ -173,7 +173,7 @@ thead th:last-child,td{text-align:end}
 .foot{border-top:1px solid var(--line);padding:1.5rem 0 2rem;color:var(--soft);font-size:.95rem}
 maker-card{display:none;width:min(100% - 2.5rem,67.5rem);margin:0 auto 2rem;--maker-bg:#1f1f23;--maker-ink:#fff;--maker-soft:#c4c1b8;--maker-line:#45454d;--maker-accent:#ffc933;--maker-accent-ink:#1f1f23;--maker-radius:14px;--maker-font:Plex,Tahoma,sans-serif;--maker-display:Plex,Tahoma,sans-serif}
 [data-page=home] maker-card,[data-page=guide] maker-card{display:block}
-.foot .wrap{display:flex;flex-wrap:wrap;gap:.25rem 2rem;justify-content:space-between}.foot p{margin:0}.foot a{display:inline-block;padding:.35rem 0}
+.foot .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem 2rem;justify-content:space-between}.foot p{margin:0}.foot a{display:inline-block;padding:.35rem 0}
 
 dialog{width:min(26rem,calc(100% - 2.5rem));border:0;border-radius:12px;padding:1.5rem;background:var(--sheet);color:var(--ink)}
 dialog::backdrop{background:rgb(0 0 0/.55)}dialog p{font-size:1.1rem;margin-bottom:1.25rem}
@@ -182,7 +182,7 @@ dialog::backdrop{background:rgb(0 0 0/.55)}dialog p{font-size:1.1rem;margin-bott
 /* الرئيسية وصفحة المادة: الأقسام والنماذج */
 .abars{display:grid;gap:.45rem}.abars li{display:grid;grid-template-columns:minmax(0,1fr) minmax(3rem,7rem) 3rem;gap:.9rem;align-items:center;font-size:.95rem;line-height:1.5}.abars .num{color:var(--soft)}
 .sub p strong{color:var(--ink)}.sacts{display:flex;flex-wrap:wrap;gap:.6rem}
-.forms{display:grid;grid-template-columns:repeat(auto-fill,minmax(9.5rem,1fr));gap:.7rem}
+.forms{display:grid;grid-template-columns:repeat(auto-fill,minmax(8rem,1fr));gap:.7rem}
 .forms a{display:block;padding:.85rem 1rem;border:2px solid var(--line);border-radius:8px;background:var(--sheet);text-decoration:none}.forms a:hover{border-color:var(--ink)}
 .forms strong,.forms span{display:block}.forms strong{font-size:1.15rem}.forms span{font-size:.95rem}.forms span:not([class]){color:var(--soft)}
 .crumb{padding-top:1.5rem;margin:0}.crumb a{display:inline-flex;min-height:44px;align-items:center}.crumb+h1{padding-top:0;margin-bottom:1.25rem}
@@ -275,6 +275,7 @@ textarea{display:block;font:inherit;line-height:1.8;resize:vertical}.field input
 /* الهاتف: شريط تنقل أسفل الشاشة */
 @media(max-width:47.99rem){
   .hbar{flex-wrap:wrap;padding-inline:.9rem;gap:.3rem 1rem}.hwho{order:3;flex:1}.hwho span,[data-full]{display:none!important}.hbody{padding:0;gap:0}.hq{border-inline:0;border-radius:0}.hsec{border-radius:0;padding-inline:1rem}.hask,.htext{padding:1rem}.hsum{gap:.5rem}.hsum div{padding:.5rem .7rem}
+  .hmap.big .cells{grid-template-columns:repeat(5,1fr)}
   .hfoot{gap:.4rem;padding-inline:.6rem}.hfoot .hb{padding:.2rem .7rem;flex:1 1 auto;font-size:.95rem;line-height:1.35}.hopts label{padding-inline:.4rem}.sacts .btn{flex:1}
   .nav{position:fixed;inset:auto 0 0;z-index:5;margin:0;gap:0;background:var(--sheet);color:var(--ink);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
   .nav a{position:relative;flex:1;min-width:0;flex-direction:column;justify-content:center;gap:.1rem;min-height:3.75rem;padding:.3rem 0;font-size:.8rem;line-height:1.3;border-radius:0;color:var(--soft)}

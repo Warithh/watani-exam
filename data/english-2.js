@@ -21,7 +21,24 @@
     "w-pleased": ["Cambridge Dictionary, pleased", W + "pleased"], "w-soon": ["Cambridge Dictionary, well", W + "well"], "w-far": ["Cambridge Dictionary, far", W + "far"],
     "w-often": ["Cambridge Dictionary, often", W + "often"], "w-like": ["Cambridge Dictionary, like", W + "like"], "w-long": ["Cambridge Dictionary, long", W + "long"], "w-cost": ["Cambridge Dictionary, cost", W + "cost"],
     "w-so": ["Cambridge Dictionary, so", W + "so"], "w-neither": ["Cambridge Dictionary, neither", W + "neither"], "w-size": ["Cambridge Dictionary, size", W + "size"], "w-message": ["Cambridge Dictionary, message", W + "message"],
-    "w-delay": ["Cambridge Dictionary, delay", W + "delay"]
+    "w-delay": ["Cambridge Dictionary, delay", W + "delay"],
+    "w-praise": ["Cambridge Dictionary, praise", W + "praise"],
+    "w-direction": ["Cambridge Dictionary, direction", W + "direction"],
+    "w-possibility": ["Cambridge Dictionary, possibility", W + "possibility"],
+    "w-comfort": ["Cambridge Dictionary, comfort", W + "comfort"],
+    "w-spell": ["Cambridge Dictionary, spell", W + "spell"],
+    "w-dislike": ["Cambridge Dictionary, dislike", W + "dislike"],
+    "w-how": ["Cambridge Dictionary, how", W + "how"],
+    "w-ago": ["Cambridge Dictionary, ago", W + "ago"],
+    "w-at": ["Cambridge Dictionary, at", W + "at"],
+    "w-tall": ["Cambridge Dictionary, tall", W + "tall"],
+    "w-by": ["Cambridge Dictionary, by", W + "by"],
+    "w-which": ["Cambridge Dictionary, which", W + "which"],
+    "w-old": ["Cambridge Dictionary, old", W + "old"],
+    "w-need": ["Cambridge Dictionary, need", W + "need"],
+    "w-feel": ["Cambridge Dictionary, feel", W + "feel"],
+    "w-due": ["Cambridge Dictionary, due", W + "due"],
+    "w-return": ["Cambridge Dictionary, return", W + "return"]
   });
 
   ADD("en", "cond", [
@@ -357,4 +374,77 @@
     ["Unemployment among graduates", ["The size of the problem", "Its main causes", "Its effect on young people", "Possible solutions"]],
     ["The English language in postgraduate study", ["Why English is needed", "Reading and writing research", "Common difficulties", "How to improve"]]
   ];
+  /* توسعة ثانية: تكفي سبعة نماذج بلا تكرار */
+  ADD("en", "func", [
+    ["\"Would you mind if I opened the window?\" The speaker is:", ["asking for permission", "making an offer", "giving advice", "refusing"], "Would you mind if I سؤال مهذب قبل أن يفعل المتكلم شيئاً، فهو يطلب الإذن.", "mind"],
+    ["\"You can borrow my notes if you like.\" The speaker is:", ["making an offer", "asking for permission", "making a request", "complaining"], "if you like تترك الاختيار للسامع، والمتكلم يعرض ملاحظاته عليه.", "offer"],
+    ["\"I'd stay away from that dog. It bites.\" The speaker is:", ["warning someone", "inviting someone", "thanking someone", "apologizing"], "ينبّه المتكلم السامع إلى خطر: الكلب يعضّ.", "w-warn"],
+    ["\"What about taking the train instead?\" The speaker is:", ["making a suggestion", "asking for directions", "complaining", "refusing"], "What about + فعل مع ing صيغة اقتراح.", "sugg"],
+    ["\"I won't tell anyone. I give you my word.\" The speaker is:", ["making a promise", "giving advice", "asking a favour", "making a complaint"], "give you my word معناها أعدك.", "w-promise"],
+    ["\"Thanks, but I've already eaten.\" The speaker is:", ["refusing an offer politely", "accepting an offer", "complaining", "asking for food"], "الشكر ثم but ثم السبب: رفض مهذب للطعام.", "w-refuse"],
+    ["\"Excuse me, this isn't what I ordered.\" The speaker is:", ["complaining", "paying a compliment", "apologizing", "inviting someone"], "الزبون يشتكي لأن الطلب خطأ.", "w-complain"],
+    ["\"I wish I had listened to my father.\" The speaker is:", ["expressing regret", "making a promise", "giving permission", "making a request"], "wish مع had والتصريف الثالث ندم على شيء مضى.", "w-regret"],
+    ["\"You mustn't smoke in the hospital.\" The speaker is:", ["stating a prohibition", "making a suggestion", "offering help", "expressing sympathy"], "mustn't تعني أن الفعل ممنوع.", "w-prohibit"],
+    ["\"Could you give me a hand, please?\" The speaker is:", ["asking for help", "offering help", "saying goodbye", "giving permission"], "give me a hand معناها ساعدني.", "requests"],
+    ["\"I'm afraid that's not how I see it.\" The speaker is:", ["disagreeing politely", "expressing fear", "agreeing", "asking for advice"], "I'm afraid هنا للتهذيب لا للخوف، والمتكلم يخالف الرأي.", "w-disagree"],
+    ["\"Well done! Your project is excellent.\" The speaker is:", ["praising someone", "warning someone", "refusing something", "asking for information"], "Well done عبارة مدح على عمل جيد.", "w-praise"],
+    ["\"Turn left at the traffic lights, then go straight on.\" The speaker is:", ["giving directions", "asking for directions", "making an apology", "making a complaint"], "يصف المتكلم الطريق إلى مكان.", "w-direction"],
+    ["\"He might be at the library, but I'm not sure.\" The speaker is:", ["expressing possibility", "expressing certainty", "giving an order", "making a promise"], "might وnot sure تدلان على احتمال لا على يقين.", "w-possibility"],
+    ["\"I'd be delighted to come to your wedding.\" The speaker is:", ["accepting an invitation", "refusing an invitation", "making an invitation", "complaining"], "delighted تعني سعيد جداً، فالمتكلم قبل الدعوة.", "w-accept"],
+    ["\"There, there. Don't cry. It's only a small cut.\" The speaker is:", ["comforting someone", "threatening someone", "congratulating someone", "asking for permission"], "يهدّئ المتكلم شخصاً يبكي.", "w-comfort"],
+    ["\"How do you spell your surname?\" The speaker is:", ["asking for information", "giving an opinion", "making an offer", "refusing"], "يسأل عن تهجئة اسم العائلة، وهذه معلومة.", "w-spell"],
+    ["\"I can't stand loud music.\" The speaker is:", ["expressing dislike", "expressing an ability", "making a request", "giving advice"], "can't stand معناها لا أطيق، ولا علاقة لها بالوقوف.", "w-dislike"],
+    ["Which sentence is a suggestion?", ["Let's meet after the lecture.", "We met after the lecture.", "Did you meet after the lecture?", "They never meet after lectures."], "Let's + فعل مجرد صيغة اقتراح.", "sugg"],
+    ["Which sentence asks for permission?", ["Could I leave early, please?", "Could you leave, please?", "You may leave now.", "He left early."], "Could I يطلب بها المتكلم الإذن لنفسه، وCould you طلب من السامع.", "perm"]
+  ]);
+  ADD("en", "conv", [
+    ["A: \"Would you mind opening the door?\" B: ______", ["Not at all.", "Yes, please.", "You're welcome.", "Yes, it is."], "معنى السؤال: هل يزعجك؟ فالموافقة تكون بالنفي: Not at all.", "mind"],
+    ["A: \"Let's go for a walk.\" B: ______", ["That's a good idea.", "Yes, we do.", "No, it isn't.", "I'm walked."], "Let's اقتراح، ونوافق عليه بـ That's a good idea.", "sugg"],
+    ["A: \"How was your trip?\" B: ______", ["It was wonderful, thanks.", "By bus.", "Next week.", "Yes, I did."], "How was تسأل عن الرأي في الرحلة، لا عن وسيلتها أو موعدها.", "w-how"],
+    ["A: \"How long have you been waiting?\" B: ______", ["For twenty minutes.", "Since twenty minutes.", "Twenty minutes ago.", "At twenty past."], "نذكر المدة مع for. أما since فمع نقطة البداية.", "w-long"],
+    ["A: \"When did you arrive?\" B: ______", ["Two hours ago.", "For two hours.", "In two hours.", "Since two hours."], "When مع الماضي البسيط جوابها وقت مضى: ago.", "w-ago"],
+    ["A: \"What time does the pharmacy open?\" B: ______", ["At nine.", "On nine.", "For nine hours.", "Nine times."], "نستخدم at مع الساعة.", "w-at"],
+    ["A: \"I can't speak French.\" B: ______", ["Neither can I.", "So can I.", "Neither do I.", "Neither I can."], "الموافقة على النفي: Neither + الفعل المساعد نفسه + الفاعل.", "w-neither"],
+    ["A: \"I've finished my homework.\" B: ______", ["So have I.", "So am I.", "So I have done.", "Neither have I."], "الموافقة على الإثبات: So + الفعل المساعد نفسه have + الفاعل.", "w-so"],
+    ["A: \"Would you rather have tea or juice?\" B: ______", ["Juice, please.", "Yes, please.", "Yes, I would.", "No, I'm not."], "السؤال اختيار بين شيئين، فلا يُجاب بنعم أو لا.", "w-preference"],
+    ["A: \"How tall is your brother?\" B: ______", ["He's one metre eighty.", "He's eighteen.", "He's an engineer.", "He's very kind."], "How tall تسأل عن الطول.", "w-tall"],
+    ["A: \"What was the film like?\" B: ______", ["It was really exciting.", "Yes, I like films.", "At the cinema.", "It was at eight."], "What was it like? تطلب وصف الشيء، وlike هنا ليست بمعنى يحب.", "w-like"],
+    ["A: \"How are you getting to the airport?\" B: ______", ["By taxi.", "At six.", "For a week.", "To Istanbul."], "How هنا تسأل عن وسيلة النقل، ونذكرها مع by.", "w-by"],
+    ["A: \"Which bus goes to Kufa?\" B: ______", ["Number 12.", "At 12.", "Twelve dinars.", "For 12 minutes."], "Which bus تسأل عن تعيين الحافلة، والجواب رقمها.", "w-which"],
+    ["A: \"Can I pay by card?\" B: ______", ["I'm afraid we only take cash.", "Yes, you paid.", "It's a nice card.", "Yes, I pay."], "I'm afraid تخفف الاعتذار: لا نقبل إلا النقد.", "w-afraid"],
+    ["A: \"How old is this building?\" B: ______", ["It's about a hundred years old.", "It's a hundred metres.", "A hundred people.", "In a hundred years."], "How old تسأل عن العمر.", "w-old"],
+    ["A: \"Must I finish this today?\" B: ______", ["No, you needn't.", "No, you mustn't.", "Yes, you needn't.", "Yes, you mustn't."], "needn't تعني ليس ضرورياً. أما mustn't فتعني ممنوع.", "w-need"],
+    ["Doctor: \"How do you feel today?\" Patient: ______", ["Much better, thank you.", "I'm a patient.", "It's Tuesday.", "Yes, I feel."], "سؤال عن الصحة، والجواب يصف الحال.", "w-feel"],
+    ["Caller: \"Could you ask her to call me back?\" B: ______", ["Certainly. I'll tell her.", "Yes, she called.", "No, I'm not her.", "She is a caller."], "المتصل يترك طلباً، والجواب المناسب وعد بإيصاله.", "w-message"],
+    ["Librarian: \"This book is due back on Sunday.\" The student must:", ["return the book by Sunday", "buy the book on Sunday", "read it only on Sunday", "collect it on Sunday"], "due back معناها آخر موعد للإرجاع.", "w-due"],
+    ["Passenger: \"A return ticket to Basra, please.\" The passenger wants to:", ["go to Basra and come back", "go to Basra only", "give a ticket back", "change a ticket"], "return ticket تذكرة ذهاب وإياب.", "w-return"]
+  ]);
+  read("read-job", "A Job Advertisement", "Part-time assistant wanted. The Green Page Bookshop needs an assistant for the evening shift, from 4 p.m. to 9 p.m., Sunday to Thursday.\n\nYou will help customers find books, arrange the shelves and answer the phone. Experience in a shop is useful but not necessary, because we give one week of training. You must speak good Arabic and some English, as many of our customers are foreign students.\n\nPay is 15,000 dinars a day, and assistants get a 20 percent discount on all books. To apply, send your CV to the manager, Mrs Rana, before 10 March. Please do not phone. We will call only the people we want to interview.", [
+    ["How many hours does the assistant work each day?", ["Five", "Four", "Nine", "Twenty"], "من 4 إلى 9 مساءً خمس ساعات."],
+    ["What is NOT necessary for this job?", ["Experience in a shop", "Good Arabic", "Some English", "A CV"], "«useful but not necessary» عن الخبرة، لأن المكتبة تعطي أسبوع تدريب."],
+    ["Why must the assistant speak some English?", ["Many customers are foreign students.", "The manager does not speak Arabic.", "The training is in English.", "All the books are in English."], "«as many of our customers are foreign students»، وas هنا بمعنى لأن."],
+    ["How should people apply?", ["By sending a CV", "By phoning Mrs Rana", "By visiting the shop on 10 March", "By buying a book"], "«send your CV to the manager»، والإعلان يطلب عدم الاتصال."],
+    ["Huda applied, but nobody called her. What does this mean?", ["She was not chosen for an interview.", "She should phone the shop.", "She got the job.", "The shop has closed."], "المكتبة تتصل فقط بمن تريد مقابلتهم."]
+  ]);
+  read("read-key", "The Brass Key", "When Yusuf's family moved to the old house, he found a small brass key behind the kitchen door. It did not fit any lock. His mother told him to throw it away, but he kept it in his desk.\n\nYears later, Yusuf was repairing the wall of the storeroom when a brick came loose. Behind it was a locked metal box. His hands shook as he ran to his desk.\n\nThere was no gold in the box. There were forty letters, tied with a blue ribbon, from a soldier to his wife. Yusuf read the wife's name on the first one and stopped. It was the name of the old woman who sold bread at the end of the street.\n\nThat evening he knocked on her door with the box under his arm.", [
+    ["What did Yusuf's mother tell him to do with the key?", ["Throw it away", "Keep it in his desk", "Try it on every lock", "Give it to a neighbour"], "«His mother told him to throw it away»، لكنه احتفظ به."],
+    ["Why did Yusuf run to his desk?", ["To get the key", "To hide the box", "To write a letter", "To find his mother"], "المفتاح محفوظ في المكتب، والصندوق مقفل."],
+    ["What was in the box?", ["Letters", "Gold", "A blue shirt", "Another key"], "«There were forty letters»، والنص ينفي وجود الذهب."],
+    ["Who was most probably the soldier's wife?", ["The old woman who sold bread", "Yusuf's mother", "Yusuf's sister", "A woman in another city"], "الاسم على الرسالة هو اسم بائعة الخبز نفسه."],
+    ["Why did Yusuf knock on the door that evening?", ["To give the letters to the old woman", "To buy some bread", "To ask for a key", "To sell the box"], "حمل الصندوق إلى صاحبة الرسائل، فالمقصود إعادتها إليها."]
+  ]);
+  read("read-notes", "Yellow Pages", "Many students believe that a page covered in yellow is a page they have learned. They read a chapter with a highlighter in their hand and feel that the work is done. The next day, they remember the colour better than the facts.\n\nA slower method works better. Close the book after each section and write down, in your own words, what it said. The gaps in your notes show you exactly what to read again. It is uncomfortable, because you see how much you have missed, and this is why many people give it up.\n\nHighlighting is not useless. It helps you find a line again. But finding a line and knowing it are two different things.", [
+    ["What does the writer want to show?", ["Writing what you remember works better than only highlighting.", "Students should never use colours.", "Books should have shorter sections.", "Reading quickly is the best way to learn."], "الفقرة الثانية تفضّل الكتابة من الذاكرة على التلوين."],
+    ["The word \"gaps\" is closest in meaning to:", ["missing parts", "long sentences", "bright colours", "page numbers"], "الفراغات في ملاحظاتك هي الأجزاء التي لم تتذكرها."],
+    ["Why do many people stop using the slower method?", ["It shows them how much they have missed.", "It costs too much.", "Their teachers do not allow it.", "It needs a highlighter."], "«you see how much you have missed, and this is why many people give it up»."],
+    ["According to the writer, what is highlighting good for?", ["Finding a line again", "Remembering facts", "Writing in your own words", "Finishing a chapter quickly"], "«It helps you find a line again»."],
+    ["What should you do right after reading a section?", ["Close the book and write what it said", "Highlight the important lines", "Read the next section", "Copy the section from the book"], "«Close the book after each section and write down, in your own words, what it said»."]
+  ]);
+  read("read-trip", "A Trip to the Museum", "Dear students,\n\nOur trip to the City Museum is on Tuesday. The bus leaves the main gate at 7:30 a.m., not at 8:00 as I wrote last week. It will not wait for anyone who is late.\n\nThe tour lasts two hours. You may take photographs in the garden but not inside the building. Please leave large bags at home, since there is nowhere to keep them. After the tour we will have lunch in the garden, so bring your own food and water.\n\nThose who cannot come must tell me by Sunday. There are ten students on the waiting list who would be glad to have a place.\n\nDr Salma", [
+    ["What has changed since last week?", ["The time the bus leaves", "The day of the trip", "The length of the tour", "The museum"], "«at 7:30 a.m., not at 8:00 as I wrote last week»."],
+    ["Where can the students take photographs?", ["In the garden", "In every room", "Only near the main gate", "Nowhere"], "التصوير مسموح في الحديقة وممنوع داخل المبنى."],
+    ["Why should students leave large bags at home?", ["There is no place to keep them.", "The bus is too small.", "The museum sells bags.", "Lunch is provided."], "«since there is nowhere to keep them»، وsince هنا بمعنى لأن."],
+    ["What must the students bring?", ["Food and water", "A camera", "A ticket", "A large bag"], "«bring your own food and water»."],
+    ["Why does Dr Salma want to know by Sunday who cannot come?", ["So that other students can take their places", "So that the bus can wait for them", "So that she can change the day", "So that they can pay less"], "هناك عشرة طلاب على قائمة الانتظار."]
+  ]);
 })();
