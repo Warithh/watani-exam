@@ -268,7 +268,7 @@ BANK.push({
     { id: "xlformulas", area: "excel", title: ["الصيغ والمراجع","Formulas and references"],
       rule: ["كل صيغة تبدأ بـ =. الأقواس أولاً، ثم ^، ثم * و/، ثم + و-. علامة $ تثبّت المرجع عند النسخ.","Every formula starts with =. Brackets first, then ^, then * and /, then + and -. The $ sign fixes a reference when you copy."], src: REFS["c-calculation-operators-and-precedence-in-excel"],
       q: [
-        [["بأيّ علامة يجب أن تبدأ الصيغة؟","Which sign must a formula begin with?"],["=","+","#","$"],["تبدأ الصيغ في Excel دائماً بعلامة المساواة.","Formulas in Excel always begin with the equal sign."],"c-overview-of-formulas-in-excel"],
+        [["بأيّ علامة يجب أن تبدأ الصيغة؟","Which sign must a formula begin with?"],["=","%","#","$"],["تبدأ الصيغ في Excel دائماً بعلامة المساواة.","Formulas in Excel always begin with the equal sign."],"c-overview-of-formulas-in-excel"],
         [["ما ناتج ‎=2+3*4 ؟","What is the result of =2+3*4 ?"],["14","20","24","9"],["الضرب قبل الجمع: 3*4 = 12، ثم 2 + 12 = 14.","Multiplication comes before addition: 3*4 = 12, then 2 + 12 = 14."],"c-calculation-operators-and-precedence-in-excel"],
         [["ما ناتج ‎=(2+3)*4 ؟","What is the result of =(2+3)*4 ?"],["20","14","24","11"],["يُحسب ما بين القوسين أولاً: 5*4 = 20.","What is in brackets is calculated first: 5*4 = 20."],"c-calculation-operators-and-precedence-in-excel"],
         [["ما ناتج ‎=2^3 ؟","What is the result of =2^3 ?"],["8","6","5","9"],["علامة ^ تعني الرفع إلى قوة: 2 × 2 × 2 = 8.","The caret means “to the power of”: 2 × 2 × 2 = 8."],"c-calculation-operators-and-precedence-in-excel"],

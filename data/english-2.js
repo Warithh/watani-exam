@@ -118,16 +118,16 @@
   ADD("en", { id: "present", area: "grammar", title: "المضارع البسيط والمستمر", rule: "المضارع البسيط للعادات والحقائق الثابتة. والمستمر (am/is/are + ing) لما يحدث الآن أو لوضع مؤقت. أفعال مثل know وlike وwant لا تأتي عادة في المستمر.", src: ["Cambridge Dictionary, Present simple or present continuous?", C + "present-simple-or-present-continuous"], q: [
     ["Please be quiet. The baby ______.", ["is sleeping", "sleeps", "slept", "has slept"], "الفعل يحدث الآن في لحظة الكلام، فنستخدم المضارع المستمر."],
     ["Water ______ at 100 degrees Celsius.", ["boils", "is boiling", "boiled", "has boiled"], "حقيقة علمية ثابتة، فنستخدم المضارع البسيط."],
-    ["My father usually ______ coffee in the morning.", ["drinks", "is drinking", "drink", "drank"], "usually تدل على عادة، والفاعل مفرد غائب فيأخذ الفعل s."],
+    ["My father usually ______ coffee in the morning.", ["drinks", "is drinking", "drink", "drinking"], "usually تدل على عادة، والفاعل مفرد غائب فيأخذ الفعل s."],
     ["I ______ what you mean now.", ["understand", "am understanding", "understanding", "understands"], "understand فعل ذهني لا يأتي عادة في المستمر ولو كان المعنى الآن."],
     ["She normally works in Najaf, but this month she ______ in Karbala.", ["is working", "works", "worked", "work"], "this month وضع مؤقت يخالف العادة، فنستخدم المضارع المستمر."],
     ["______ your sister speak French?", ["Does", "Do", "Is", "Has"], "المضارع البسيط مع مفرد غائب: السؤال بـ Does والفعل مجرد."],
     ["My brother ______ like fish.", ["doesn't", "don't", "isn't", "hasn't"], "النفي مع مفرد غائب: doesn't ثم الفعل المجرد."]
   ] });
   ADD("en", { id: "past", area: "grammar", title: "الماضي البسيط والمستمر", rule: "الماضي المستمر (was/were + ing) للحدث الطويل الذي كان جارياً في الخلفية. والماضي البسيط للحدث الذي قطعه أو للأحداث المتتابعة.", src: ["Cambridge Dictionary, Past continuous or past simple?", C + "past-continuous"], q: [
-    ["I ______ dinner when the lights went out.", ["was cooking", "cooked", "am cooking", "have cooked"], "الطبخ كان جارياً حين انقطع الضوء، فهو ماضٍ مستمر."],
+    ["I ______ dinner when the lights went out.", ["was cooking", "cook", "am cooking", "have cooked"], "الطبخ كان جارياً حين انقطع الضوء، فهو ماضٍ مستمر."],
     ["While they were playing, it ______ to rain.", ["started", "was starting", "starts", "has started"], "بداية المطر حدث قصير قطع اللعب، فهو ماضٍ بسيط."],
-    ["What ______ at nine o'clock last night?", ["were you doing", "did you do", "are you doing", "have you done"], "سؤال عن فعل جارٍ في لحظة محددة من الماضي، فنستخدم الماضي المستمر."],
+    ["What ______ at nine o'clock last night?", ["were you doing", "was you doing", "are you doing", "have you done"], "سؤال عن فعل جارٍ في لحظة محددة من الماضي، فنستخدم الماضي المستمر."],
     ["He opened the door, ______ in and sat down.", ["came", "was coming", "comes", "has come"], "أحداث متتابعة في الماضي، فكلها ماضٍ بسيط."],
     ["We ______ to London two years ago.", ["went", "have gone", "were going", "go"], "ago تحدد وقتاً انتهى، فنستخدم الماضي البسيط."],
     ["She ______ at the party last Friday.", ["wasn't", "weren't", "isn't", "didn't"], "last Friday ماضٍ والفاعل مفرد: wasn't."]

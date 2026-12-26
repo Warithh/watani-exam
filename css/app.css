@@ -211,7 +211,7 @@ textarea{display:block;font:inherit;line-height:1.8;resize:vertical}.field input
 .hall :focus-visible{outline-color:var(--hblue)}.hbar :focus-visible{outline-color:#ffc933}
 .hbody{flex:1;display:grid;gap:1rem;padding:1rem;align-items:start}
 .hq,.hmap{background:var(--hs);border:1px solid var(--hl);border-radius:4px;min-width:0}
-.hsec{display:flex;justify-content:space-between;gap:1rem;padding:.55rem 1.25rem;border-bottom:1px solid var(--hl);background:var(--hp);border-radius:3px 3px 0 0}.hsec span{color:var(--soft)}
+.hsec{display:flex;justify-content:space-between;gap:1rem;padding:.55rem 1.25rem;border-bottom:1px solid var(--hl);background:var(--hp);border-radius:3px 3px 0 0}.hsec span{color:var(--soft);white-space:nowrap}
 .hask{padding:1.25rem;min-width:0}.hn{color:var(--soft);margin:0 0 .4rem}
 .hall .stem{font-size:clamp(1.15rem,1.08rem + .4vw,1.35rem);margin-bottom:1rem}
 .hopts label{display:flex;align-items:flex-start;gap:.75rem;min-height:48px;padding:.65rem .8rem;border-top:1px solid var(--hl);cursor:pointer}.hopts label:last-child{border-bottom:1px solid var(--hl)}
@@ -235,7 +235,7 @@ textarea{display:block;font:inherit;line-height:1.8;resize:vertical}.field input
 .hclose{display:none}
 #essay{border:1px solid var(--hl);border-radius:4px;min-height:16rem}.hcount{margin:.6rem 0 0;font-weight:700}
 .hrev{width:min(100% - 2rem,56rem);margin:1.25rem auto 2rem}.hrev h1{font-size:1.6rem;outline:0}
-.hsum{display:flex;flex-wrap:wrap;gap:.7rem;margin:1rem 0}.hsum div{flex:1 1 8rem;background:var(--hs);border:1px solid var(--hl);border-radius:4px;padding:.6rem 1rem}.hsum dt{color:var(--soft)}.hsum dd{font-size:1.7rem;font-weight:700;line-height:1.3}.hsum .warn dd{color:var(--red)}
+.hsum{display:flex;flex-wrap:wrap;gap:.7rem;margin:1rem 0}.hsum div{flex:1 1 5.5rem;background:var(--hs);border:1px solid var(--hl);border-radius:4px;padding:.6rem 1rem}.hsum dt{color:var(--soft)}.hsum dd{font-size:1.7rem;font-weight:700;line-height:1.3}.hsum .warn dd{color:var(--red)}
 .hrev .acts{margin-top:1.1rem}
 
 /* كشف التدريب والإنشاء */
@@ -274,7 +274,7 @@ textarea{display:block;font:inherit;line-height:1.8;resize:vertical}.field input
 }
 /* الهاتف: شريط تنقل أسفل الشاشة */
 @media(max-width:47.99rem){
-  .hbar{flex-wrap:wrap;padding-inline:.9rem;gap:.3rem 1rem}.hwho{order:3;flex:1}.hwho span,[data-full]{display:none!important}.hbody{padding:0;gap:0}.hq{border-inline:0;border-radius:0}.hsec{border-radius:0;padding-inline:1rem}.hask,.htext{padding:1rem}
+  .hbar{flex-wrap:wrap;padding-inline:.9rem;gap:.3rem 1rem}.hwho{order:3;flex:1}.hwho span,[data-full]{display:none!important}.hbody{padding:0;gap:0}.hq{border-inline:0;border-radius:0}.hsec{border-radius:0;padding-inline:1rem}.hask,.htext{padding:1rem}.hsum{gap:.5rem}.hsum div{padding:.5rem .7rem}
   .hfoot{gap:.4rem;padding-inline:.6rem}.hfoot .hb{padding:.2rem .7rem;flex:1 1 auto;font-size:.95rem;line-height:1.35}.hopts label{padding-inline:.4rem}.sacts .btn{flex:1}
   .nav{position:fixed;inset:auto 0 0;z-index:5;margin:0;gap:0;background:var(--sheet);color:var(--ink);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
   .nav a{position:relative;flex:1;min-width:0;flex-direction:column;justify-content:center;gap:.1rem;min-height:3.75rem;padding:.3rem 0;font-size:.8rem;line-height:1.3;border-radius:0;color:var(--soft)}

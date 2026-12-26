@@ -232,7 +232,9 @@
   let ticker = null;
   function run() {
     const s = Store.data.session;
-    if (!s || !subject(s.sub) || !s.items.every(x => Q.has(x.id))) { Store.data.session = null; Store.save(); location.replace("#/"); return; }
+    /* سؤال حُذف في تحديث للبنك: يخرج وحده، ويبقى باقي الامتحان. */
+    if (s && !s.items.every(x => Q.has(x.id))) { const gone = s.items.filter((x, i) => i < s.i && !Q.has(x.id)).length; s.items = s.items.filter(x => Q.has(x.id)); s.i = Math.min(s.i - gone, s.items.length - (s.essay ? 0 : 1)); }
+    if (!s || !subject(s.sub) || !s.items.length) { Store.data.session = null; Store.save(); location.replace("#/"); return; }
     if (s.done) return result();
     if (s.hall) { hall.draw(); return resume(); }
     const it = s.items[s.i], q = Q.get(it.id), t = q.topic, dir = qdir(q.sub), l = lang(q.sub), W = WORDS[l], ui = l === "en" ? "ltr" : "rtl";
